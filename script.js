@@ -638,6 +638,10 @@ opacity:0,
   ease: "power2.out"
 });
 
+
+
+
+
 } else {
     projectoverviewtimeline.from(".pos1first", {
 
@@ -864,7 +868,10 @@ lastproj.from(".viewbutton",{
   // duration:0.3,
   
 })
-
+var firstcard = document.querySelector(".first-card");
+var secondcard = document.querySelector(".second-card");
+var thirdcard = document.querySelector(".third-card");
+var fourthcard = document.querySelector(".fourth-card");
 var moodboardtime = gsap.timeline({
   scrollTrigger: {
       trigger: ".behance-sec",
@@ -880,19 +887,14 @@ moodboardtime.to(".card", {
   duration: 0.3,
   stagger: 0.1
 });
-moodboardtime.to(".first-card", {
-  width: "20vw",
-  height:"30vw",
-  duration: 0.3,
-  stagger: 0.2
-},"<");
+if (window.innerWidth > 599) {
 
-var firstcard = document.querySelector(".first-card");
-var secondcard = document.querySelector(".second-card");
-var thirdcard = document.querySelector(".third-card");
-var fourthcard = document.querySelector(".fourth-card");
-
-fourthcard.addEventListener("mouseenter",function(){
+  moodboardtime.to(".first-card", {
+    width: "20vw",
+    height: "30vw",
+    duration: 0.3
+  }, "<");
+  fourthcard.addEventListener("mouseenter",function(){
   var reveal = gsap.timeline();
   // Set equal left gap between all cards
   const leftGap = 24; // percent, about evenly between 3% and 77% for 4 cards
@@ -925,6 +927,13 @@ fourthcard.addEventListener("mouseenter",function(){
 
 })
 
+}
+
+
+
+
+
+
 gsap.from(".moodboard-txt span", {
   opacity: 0,
   y: -100,
@@ -939,5 +948,484 @@ gsap.from(".moodboard-txt span", {
 
   }
 });
+if (window.matchMedia("(max-width: 600px)").matches) {
 
+// ==========================================
+// CARD DECK
+// ==========================================
+
+const cardNodes = [
+    document.querySelector(".first-card"),
+    document.querySelector(".second-card"),
+    document.querySelector(".third-card"),
+    document.querySelector(".fourth-card")
+].filter(Boolean);
+
+
+// Current logical order
+// index 0 = TOP CARD
+let cardOrder = [...cardNodes];
+
+
+// ==========================================
+// CONFIG
+// ==========================================
+
+const swipeThreshold = 20;
+
+const rotationMultiplier = 0.2;
+const maxDragRotation = 15;
+
+const stackYOffset = 16;
+const stackScaleStep = 0.04;
+
+
+// ==========================================
+// SAVE ORIGINAL CSS ROTATION
+// ==========================================
+
+const cardBaseRotation = new Map();
+
+
+function getCardRotation(card) {
+
+    const style = getComputedStyle(card);
+
+    const cssRotate = style.rotate;
+
+    if (
+        cssRotate &&
+        cssRotate !== "none" &&
+        cssRotate !== "0deg"
+    ) {
+
+        const match = cssRotate.match(/(-?[\d.]+)deg/);
+
+        if (match) {
+            return parseFloat(match[1]);
+        }
+    }
+
+    const transform = style.transform;
+
+    if (
+        transform &&
+        transform !== "none"
+    ) {
+
+        const matrix = new DOMMatrix(transform);
+
+        return (
+            Math.atan2(matrix.b, matrix.a) *
+            (180 / Math.PI)
+        );
+    }
+
+    return 0;
+}
+
+
+// Save original rotations
+cardNodes.forEach(card => {
+
+    cardBaseRotation.set(
+        card,
+        getCardRotation(card)
+    );
+
+});
+
+
+// ==========================================
+// POINTER STATE
+// ==========================================
+
+const pointerData = {
+
+    isDown: false,
+
+    startX: 0,
+    startY: 0,
+
+    deltaX: 0,
+    deltaY: 0,
+
+    card: null,
+
+    pointerId: null
+
+};
+
+
+// ==========================================
+// LAYOUT CARD STACK
+// ==========================================
+
+function layoutCardStack(animate = true) {
+
+    cardOrder.forEach((card, index) => {
+
+        const scale =
+            1 - index * stackScaleStep;
+
+        const y =
+            index * stackYOffset;
+
+        const rotation =
+            index === 0
+                ? 0
+                : (
+                    cardBaseRotation.get(card) || 0
+                );
+
+        gsap.to(card, {
+
+            xPercent: -50,
+
+            x: 0,
+
+            y: y,
+
+            scale: scale,
+
+            rotation: rotation,
+
+            zIndex: 100 - index,
+
+            duration: animate ? 0.35 : 0,
+
+            ease: "power3.out"
+
+        });
+
+    });
+
+}
+
+
+// ==========================================
+// INITIAL GSAP SETUP
+// ==========================================
+
+cardNodes.forEach(card => {
+
+    gsap.set(card, {
+
+        xPercent: -50,
+
+        x: 0,
+
+        y: 0,
+
+        scale: 1,
+
+        rotation:
+            cardBaseRotation.get(card) || 0,
+
+        transformOrigin: "50% 50%"
+
+    });
+
+});
+
+
+// Initial stack
+layoutCardStack(false);
+
+
+// ==========================================
+// ATTACH DRAG TO TOP CARD
+// ==========================================
+
+function attachDragToTopCard() {
+
+    detachDragFromAllCards();
+
+    const topCard = cardOrder[0];
+
+    if (!topCard) return;
+
+    topCard.style.touchAction = "none";
+
+    topCard.addEventListener(
+        "pointerdown",
+        handlePointerDown
+    );
+
+}
+
+
+// ==========================================
+// DETACH DRAG FROM ALL CARDS
+// ==========================================
+
+function detachDragFromAllCards() {
+
+    cardNodes.forEach(card => {
+
+        card.removeEventListener(
+            "pointerdown",
+            handlePointerDown
+        );
+
+    });
+
+}
+
+
+// ==========================================
+// POINTER DOWN
+// ==========================================
+
+function handlePointerDown(e) {
+
+    if (pointerData.isDown) return;
+
+    if (
+        e.button !== undefined &&
+        e.button !== 0
+    ) {
+        return;
+    }
+
+    const card = cardOrder[0];
+
+    if (!card) return;
+
+    pointerData.isDown = true;
+
+    pointerData.startX = e.clientX;
+    pointerData.startY = e.clientY;
+
+    pointerData.deltaX = 0;
+    pointerData.deltaY = 0;
+
+    pointerData.card = card;
+
+    pointerData.pointerId = e.pointerId;
+
+    try {
+
+        card.setPointerCapture(e.pointerId);
+
+    } catch (error) {}
+
+
+    document.addEventListener(
+        "pointermove",
+        handlePointerMove,
+        { passive: false }
+    );
+
+    document.addEventListener(
+        "pointerup",
+        handlePointerUp
+    );
+
+    document.addEventListener(
+        "pointercancel",
+        handlePointerUp
+    );
+
+}
+
+
+// ==========================================
+// POINTER MOVE
+// ==========================================
+
+function handlePointerMove(e) {
+
+    if (
+        !pointerData.isDown ||
+        !pointerData.card
+    ) {
+        return;
+    }
+
+    e.preventDefault();
+
+    const card = pointerData.card;
+
+    pointerData.deltaX =
+        e.clientX - pointerData.startX;
+
+    pointerData.deltaY =
+        e.clientY - pointerData.startY;
+
+
+    let dragRotation =
+        pointerData.deltaX * rotationMultiplier;
+
+    dragRotation =
+        gsap.utils.clamp(
+            -maxDragRotation,
+            maxDragRotation,
+            dragRotation
+        );
+
+
+    gsap.set(card, {
+
+        xPercent: -50,
+
+        x: pointerData.deltaX,
+
+        y: pointerData.deltaY * 0.18,
+
+        rotation: dragRotation,
+
+        scale: 1
+
+    });
+
+}
+
+
+// ==========================================
+// POINTER UP
+// ==========================================
+
+function handlePointerUp() {
+
+    if (!pointerData.isDown) return;
+
+    pointerData.isDown = false;
+
+
+    document.removeEventListener(
+        "pointermove",
+        handlePointerMove
+    );
+
+    document.removeEventListener(
+        "pointerup",
+        handlePointerUp
+    );
+
+    document.removeEventListener(
+        "pointercancel",
+        handlePointerUp
+    );
+
+
+    const card = pointerData.card;
+
+    const deltaX = pointerData.deltaX;
+
+    const deltaY = pointerData.deltaY;
+
+    if (!card) return;
+
+
+    // ======================================
+    // SWIPE SUCCESS
+    // ======================================
+
+    if (Math.abs(deltaX) >= swipeThreshold) {
+
+        const direction =
+            deltaX > 0 ? 1 : -1;
+
+        const offscreenX =
+            direction * window.innerWidth * 1.3;
+
+
+        gsap.to(card, {
+
+            xPercent: -50,
+
+            x: offscreenX,
+
+            y: deltaY * 0.18,
+
+            rotation: direction * maxDragRotation,
+
+            scale: 1,
+
+            duration: 0.4,
+
+            ease: "power3.in",
+
+            onComplete: () => {
+
+                const movedCard = cardOrder.shift();
+
+                cardOrder.push(movedCard);
+
+                const bottomIndex =
+                    cardOrder.length - 1;
+
+                const originalRotation =
+                    cardBaseRotation.get(movedCard) || 0;
+
+
+                gsap.set(movedCard, {
+
+                    xPercent: -50,
+
+                    x: 0,
+
+                    y: bottomIndex * stackYOffset,
+
+                    scale:
+                        1 - bottomIndex * stackScaleStep,
+
+                    rotation: originalRotation,
+
+                    zIndex: 100 - bottomIndex
+
+                });
+
+
+                layoutCardStack(true);
+
+                attachDragToTopCard();
+
+            }
+
+        });
+
+    }
+
+
+    // ======================================
+    // SWIPE FAILED
+    // ======================================
+
+    else {
+
+        gsap.to(card, {
+
+            xPercent: -50,
+
+            x: 0,
+
+            y: 0,
+
+            scale: 1,
+
+            rotation: 0,
+
+            duration: 0.4,
+
+            ease: "elastic.out(1, 0.6)"
+
+        });
+
+    }
+
+
+    pointerData.card = null;
+
+}
+
+
+// ==========================================
+// START DECK
+// ==========================================
+
+attachDragToTopCard();
+
+}
 
