@@ -3113,7 +3113,7 @@ html:not(.is-ready) [data-reveal] {
 
 @media (max-width:600px) {
 .hero-sec {
-    width:85%;
+    width:100%;
     height: 85vh;
     background-position: center;
     background-size: cover;
@@ -3283,7 +3283,8 @@ nav {
         font-size: clamp(1.2rem, 4.8vw, 1.8rem);
         opacity: 0.7;
         /* background-color: rgba(255, 251, 251, 0.068); */
-        color: #acccda;
+        color: #c6bccd;
+   
        
         mix-blend-mode: difference;
 
@@ -3584,7 +3585,8 @@ nav {
 .ser-title h1{
     font-size: clamp(2.5rem,5vw,3.2rem);
     font-weight: 200;
-    color: #5a4128;
+    color: #5A583F;
+   
     font-style: italic;
 
 
@@ -3600,7 +3602,8 @@ gap: 0.2vh;
 .ser-para h2{
     font-family: excon;
     font-size: clamp(1.4rem,3vw,2rem);
-    color: #5d4125;
+    color: #5A583F;
+    
     font-weight: 100;
     line-height: 1;
     margin-bottom: 1vh;
@@ -3610,7 +3613,8 @@ gap: 0.2vh;
 .ser-para h5{
     font-family:jost;
     font-size: clamp(0.9rem,1.5vw,1.2rem);
-    color: #5a4128;
+    color: #5A583F;
+    
     font-weight: 300;
     line-height: 1.2;
     
@@ -3618,7 +3622,8 @@ gap: 0.2vh;
 .ser-para h3{
     font-family:xanh ;
     font-size: clamp(1.4rem,2vw,1.9rem);
-    color: #412e1b;
+    color: #5A583F;
+   
     line-height: 2;
     font-weight: 500;
     
@@ -3732,7 +3737,8 @@ gap: 0.2vh;
         font-size: clamp(1.2rem, 5.5vw, 2rem);
         font-weight: 580;
         /* color: #b9b9b85d; */
-  color: #342617;
+    color: #5A583F;
+
 
         letter-spacing: 2px;
         text-transform:lowercase;
@@ -4028,19 +4034,11 @@ gap: 0.2vh;
     border-radius: 45px;
 
     -webkit-mask-image:
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgba(0,0,0,0.08) 4%,
-            rgba(0,0,0,0.35) 9%,
-            rgba(0,0,0,0.75) 15%,
-            black 22%,
-            black 78%,
-            rgba(0,0,0,0.75) 85%,
-            rgba(0,0,0,0.35) 91%,
-            rgba(0,0,0,0.08) 96%,
-            transparent 100%
-        ),
+         linear-gradient(
+    to right,
+    black 0%,
+    black 100%
+),
         linear-gradient(
             to bottom,
             transparent 0%,
