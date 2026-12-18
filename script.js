@@ -698,6 +698,27 @@ opacity:0,
 const horizontalpage = document.querySelector(".horizontal-projectpage");
 
 
+var horizontaltxttimeline = gsap.timeline({
+  scrollTrigger: {
+    trigger: horizontalpage,
+    start: "top 50%",
+    end: "top 10%",
+    // markers: true,
+    scrub: true,
+   
+  }
+})
+horizontaltxttimeline.from(".default-txt h4",{
+opacity:0,
+y:30,
+stagger:"0.3"
+})
+horizontaltxttimeline.from(".default-txt h1",{
+opacity:0,
+y:30,
+stagger:"0.3"
+})
+
 var horizontalpagetimeline = gsap.timeline({
   scrollTrigger: {
     trigger: horizontalpage,
@@ -795,51 +816,7 @@ horizontalpagetimeline.to(".hpp3", {
 const pipConfigs = [{ elem: document.querySelector(".poimage1") }, { elem: document.querySelector(".poimage2") }, { elem: document.querySelector(".poimage3") }, { elem: document.querySelector(".poimage4") }, { elem: document.querySelector(".poimage5") }]; pipConfigs.forEach((cfg) => { if (!cfg.elem) return; gsap.set(cfg.elem, { filter: "saturate(0)",opacity:"0.4" }); gsap.to(cfg.elem, { filter: "saturate(1)",opacity:"1", ease: "none", scrollTrigger: { trigger: cfg.elem, start: "top 60%", end: "+=300", scrub: true } }); });
 
 
-var defaulttimeline = gsap.timeline({
-  scrollTrigger:{
-    start:"top 80%",
-    end:"top 0%",
-    // markers:true,
-    trigger:".horizontaldefault"
-  }
-})
 
-defaulttimeline.from(".defaultpagewrapper",{
-  top:"180%",
-  duration:"0.8",
-  ease:"power2.out"
-})
-
-// defaulttimeline.from(".defaultpageimgbox1",{
-//   top:"180%",
-//   duration:"0.5",
-//   ease:"power2.out"
-// },"<0.3")
-// defaulttimeline.from(".defaultpageimgbox2",{
-//   top:"180%",
-//   duration:"0.8",
-//   ease:"power2.out"
-// },"<0.1")
-// defaulttimeline.from(".defaultpageimgbox3",{
-//   top:"180%",
-//   duration:"0.6",
-//   ease:"power2.out"
-// },"<0.2")
-// defaulttimeline.from(".defaultpageimgbox4",{
-//   top:"180%",
-//   duration:"0.7",
-//   ease:"power2.out"
-// },"<0.2")
-// defaulttimeline.from(".defaultpageimgbox5",{
-//   top:"180%",
-//   duration:"0.9",
-//   ease:"power2.out"
-// },"<0.2")
-
-defaulttimeline.from(".default-txt span",{
- y:120,
- stagger:"0.07"
-},"<0.2")
 
 var lastproj = gsap.timeline({
   scrollTrigger:{
@@ -887,6 +864,7 @@ moodboardtime.to(".card", {
   duration: 0.3,
   stagger: 0.1
 });
+
 if (window.innerWidth > 599) {
 
   moodboardtime.to(".first-card", {
@@ -948,6 +926,103 @@ gsap.from(".moodboard-txt span", {
 
   }
 });
+
+const expCards = gsap.utils.toArray(".exp-card");
+
+const expTimeline = gsap.timeline({
+    scrollTrigger: {
+        trigger: ".experience-page",
+        start: "top 50%",
+        end: "top 100%",
+        toggleActions: "play none none reverse"
+    }
+});
+
+expTimeline.to(expCards, {
+    top: "5%",
+    opacity: 1,
+    duration: 0.5,
+    stagger: 0.15,
+    ease: "power2.out"
+});
+
+let expSpread;
+let expIsOpened = false;
+
+if (window.innerWidth > 599) {
+
+    const positions = ["22%", "50%", "77%"];
+
+    expCards.forEach((card) => {
+
+        card.addEventListener("mouseenter", () => {
+
+            if (expIsOpened) return;
+
+            expIsOpened = true;
+
+            expSpread = gsap.timeline();
+
+            expCards.forEach((item, i) => {
+
+                expSpread.to(item, {
+                    left: positions[i],
+                    xPercent: 0,
+                    y: 0,
+                    rotate: 0,
+                    duration: 0.7,
+                    ease: "power3.out"
+                }, 0);
+
+            });
+
+        });
+
+    });
+
+}
+
+
+// Navigation dots
+
+const expDots = document.getElementById("expDots");
+
+expCards.forEach((card, index) => {
+
+    const dot = document.createElement("div");
+
+    dot.classList.add("exp-dot");
+
+    if (index === 0) dot.classList.add("active");
+
+    expDots.appendChild(dot);
+
+});
+
+let expCurrent = 0;
+
+function updateExpDots() {
+
+    document.querySelectorAll(".exp-dot").forEach((dot, index) => {
+        dot.classList.toggle("active", index === expCurrent);
+    });
+
+}
+
+document.getElementById("expNext").addEventListener("click", () => {
+
+    expCurrent = (expCurrent + 1) % expCards.length;
+    updateExpDots();
+
+});
+
+document.getElementById("expPrev").addEventListener("click", () => {
+
+    expCurrent = (expCurrent - 1 + expCards.length) % expCards.length;
+    updateExpDots();
+
+});
+
 if (window.matchMedia("(max-width: 600px)").matches) {
 
 // ==========================================
