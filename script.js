@@ -983,45 +983,6 @@ if (window.innerWidth > 599) {
 }
 
 
-// Navigation dots
-
-const expDots = document.getElementById("expDots");
-
-expCards.forEach((card, index) => {
-
-    const dot = document.createElement("div");
-
-    dot.classList.add("exp-dot");
-
-    if (index === 0) dot.classList.add("active");
-
-    expDots.appendChild(dot);
-
-});
-
-let expCurrent = 0;
-
-function updateExpDots() {
-
-    document.querySelectorAll(".exp-dot").forEach((dot, index) => {
-        dot.classList.toggle("active", index === expCurrent);
-    });
-
-}
-
-document.getElementById("expNext").addEventListener("click", () => {
-
-    expCurrent = (expCurrent + 1) % expCards.length;
-    updateExpDots();
-
-});
-
-document.getElementById("expPrev").addEventListener("click", () => {
-
-    expCurrent = (expCurrent - 1 + expCards.length) % expCards.length;
-    updateExpDots();
-
-});
 
 if (window.matchMedia("(max-width: 600px)").matches) {
 
@@ -1504,3 +1465,115 @@ attachDragToTopCard();
 
 }
 
+console.log("Spotlight script reached!");
+
+document.querySelectorAll(".hppbottomimgbox").forEach((box) => {
+
+    const reveal = box.querySelector(".hpp-reveal");
+
+    if (!reveal) {
+        console.log("Reveal element missing!");
+        return;
+    }
+
+    console.log("Spotlight attached:", box);
+
+  box.addEventListener("pointermove", (e) => {
+
+    const rect = box.getBoundingClientRect();
+
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    reveal.style.opacity = "1";
+
+    gsap.to(reveal, {
+        clipPath: `circle(90px at ${x}px ${y}px)`,
+        duration: 0.3,
+        ease: "power2.out",
+        overwrite: "auto"
+    });
+
+});
+
+box.addEventListener("pointerleave", () => {
+
+    reveal.style.opacity = "0";
+
+});
+
+}); 
+
+/* ===== VEYRA ENQUIRY — script.js ke END mein paste karo (ya alag file banake </body> se pehle) ===== */
+(function () {
+    var wrap = document.querySelector('.letsbeginboxwrapper');
+    if (!wrap) return;
+
+    /* ---------- draggable pieces ---------- */
+    var board = wrap.querySelector('.en-board');
+    if (board) {
+        var z = 10;
+        var pieces = board.querySelectorAll('.en-piece');
+
+        var setPos = function (p, x, y) {
+            x = Math.max(0, Math.min(x, board.clientWidth - p.offsetWidth));
+            y = Math.max(0, Math.min(y, board.clientHeight - p.offsetHeight));
+            p.style.left = (x / board.clientWidth * 100) + '%';
+            p.style.top = (y / board.clientHeight * 100) + '%';
+        };
+
+        pieces.forEach(function (p) {
+            p.style.left = p.dataset.x + '%';
+            p.style.top = p.dataset.y + '%';
+
+            var id = null, sx = 0, sy = 0, ox = 0, oy = 0;
+
+            p.addEventListener('pointerdown', function (e) {
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                id = e.pointerId;
+                p.setPointerCapture(id);
+                ox = p.offsetLeft; oy = p.offsetTop;
+                sx = e.clientX; sy = e.clientY;
+                p.style.zIndex = ++z;
+                p.classList.add('is-drag');
+            });
+            p.addEventListener('pointermove', function (e) {
+                if (id === null) return;
+                setPos(p, ox + e.clientX - sx, oy + e.clientY - sy);
+            });
+            var end = function () { id = null; p.classList.remove('is-drag'); };
+            p.addEventListener('pointerup', end);
+            p.addEventListener('pointercancel', end);
+
+            // keyboard: arrow keys (Shift = bada step)
+            p.addEventListener('keydown', function (e) {
+                var s = e.shiftKey ? 40 : 12, dx = 0, dy = 0;
+                if (e.key === 'ArrowLeft') dx = -s;
+                else if (e.key === 'ArrowRight') dx = s;
+                else if (e.key === 'ArrowUp') dy = -s;
+                else if (e.key === 'ArrowDown') dy = s;
+                else return;
+                e.preventDefault();
+                p.style.zIndex = ++z;
+                setPos(p, p.offsetLeft + dx, p.offsetTop + dy);
+            });
+        });
+    }
+
+    /* ---------- enquiry form ---------- */
+    var stamp = wrap.querySelector('.en-stamp');
+    var form = wrap.querySelector('.en-form');
+    var again = wrap.querySelector('.en-again');
+    if (form && stamp) {
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            // TODO: yahan apna backend jodo (fetch to Formspree / EmailJS / apna API).
+            // Abhi sirf "thank you" state dikhata hai.
+            stamp.classList.add('is-sent');
+        });
+        if (again) again.addEventListener('click', function () {
+            form.reset();
+            stamp.classList.remove('is-sent');
+        });
+    }
+})();
