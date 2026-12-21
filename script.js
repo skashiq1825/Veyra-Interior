@@ -1,11 +1,22 @@
+gsap.registerPlugin(ScrollTrigger);
+
 const lenis = new Lenis();
 
-function raf(time) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
-}
+lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add((time) => lenis.raf(time * 1000));
+gsap.ticker.lagSmoothing(0);
 
-requestAnimationFrame(raf);
+// tab wapas aane par auto-refresh band
+ScrollTrigger.config({
+  autoRefreshEvents: "DOMContentLoaded,load,resize"
+});
+
+// jab bhi ScrollTrigger refresh ho, Lenis bhi height dobara naape
+ScrollTrigger.addEventListener("refresh", () => lenis.resize());
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) lenis.resize();
+});
 
 
 const holder =
@@ -314,36 +325,29 @@ async function startLoader() {
 
 
   await firstAnimation();
-
-
-
   await renderHolderImage();
 
-
-
-  const loadingtimeline = gsap.timeline();
-
-  
-
-
+  // image ruki hui hai, ab 3D banao
+  await window.VEYRA?.boot3D?.();
+  gsap.set(".hero-sec", { opacity: 0 });
+  const loadingtimeline = gsap.timeline({
+    onComplete: () => window.VEYRA?.show3D?.()
+  });
 
   loadingtimeline.to(".loadingpage", {
     y: "-120%",
-
     rotate: "-9deg",
     duration: 1,
     delay: 0.5,
     ease: "linear"
   });
   loadingtimeline.from(".hero-sec", {
-    // width:"60%",
-    // height:"60vh",
     duration: 0.7,
-    opacity:0,
-    // delay: 0.5,
+    opacity: 0,
     ease: "power2.in"
-  },"<0.2");
+  }, "<0.2");
 }
+
 
 
 
@@ -871,39 +875,31 @@ if (window.innerWidth > 599) {
     width: "20vw",
     height: "30vw",
     duration: 0.3
-  }, "<");
-  fourthcard.addEventListener("mouseenter",function(){
-  var reveal = gsap.timeline();
-  // Set equal left gap between all cards
-  const leftGap = 24; // percent, about evenly between 3% and 77% for 4 cards
+  }, "<");const cards = [firstcard, secondcard, thirdcard, fourthcard];
+let reveal;
 
-  reveal.to(firstcard, {
-      left: "3%",
-      transform: "translate(0%, 0%)",
-      duration: 0.5,
-      ease: "easein"
-  });
+fourthcard.addEventListener("mouseenter", () => {
+  if (reveal) return; // baar-baar hover par naya timeline na bane
 
-  reveal.to(secondcard, {
-      left: `${3 + leftGap}%`,
-      transform: "translate(0%, 0%)",
-      duration: 0.5,
-      ease: "easein"
-  },"<0.1");
-  reveal.to(fourthcard, {
-      left: `${3 + leftGap * 3}%`,
-      transform: "translate(0%, 0%)",
-      duration: 0.5,
-      ease: "easein"
-  },"<");
-  reveal.to(thirdcard, {
-      left: `${3 + leftGap * 2}%`,
-      transform: "translate(0%, 0%)",
-      duration: 0.5,
-      ease: "easein"
-  },"<0.1");
+  reveal = gsap.timeline();
+ const pad = window.innerWidth * 0.04;
+const screenW = document.documentElement.clientWidth; // bina scrollbar ke
+const cardW = firstcard.offsetWidth;
+const gap = (screenW - 2 * pad - cardW) / 3;
 
-})
+reveal.to(cards, {
+  left: (i) => `${pad + i * gap}px`,
+  top: firstcard.offsetTop, // sabka top pehle card jaisa
+  x: 0,
+  y: 0,
+  xPercent: 0,
+  yPercent: 0,
+  rotation: 0,
+  duration: 0.5,
+  ease: "power2.inOut",
+  stagger: 0.05
+});
+});
 
 }
 
@@ -951,38 +947,37 @@ let expIsOpened = false;
 
 if (window.innerWidth > 599) {
 
-    const positions = ["22%", "50%", "77%"];
-
     expCards.forEach((card) => {
 
         card.addEventListener("mouseenter", () => {
 
             if (expIsOpened) return;
-
             expIsOpened = true;
 
-            expSpread = gsap.timeline();
+         const screenW = document.documentElement.clientWidth;
+const cardW = expCards[0].offsetWidth;
+const gap = window.innerWidth * 0.04;            // 4vw, pichhle cards jaisa
+const total = expCards.length * cardW + (expCards.length - 1) * gap;
+const start = (screenW - total) / 2;             // group center mein
 
-            expCards.forEach((item, i) => {
+expSpread = gsap.timeline();
 
-                expSpread.to(item, {
-                    left: positions[i],
-                    xPercent: 0,
-                    y: 0,
-                    rotate: 0,
-                    duration: 0.7,
-                    ease: "power3.out"
-                }, 0);
-
-            });
+expSpread.to(expCards, {
+    left: (i) => `${start + i * (cardW + gap)}px`,
+    x: 0,
+    y: 0,
+    xPercent: 0,
+    yPercent: 0,
+    rotation: 0,
+    duration: 0.7,
+    ease: "power3.out"
+});
 
         });
 
     });
 
 }
-
-
 
 if (window.matchMedia("(max-width: 600px)").matches) {
 

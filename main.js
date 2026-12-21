@@ -82,16 +82,31 @@
   config: C
 };
         console.info('[VEYRA] model ready —', info.stats.meshes, 'meshes,', Math.round(info.stats.tris), 'triangles');
+                const nextFrame = () => new Promise(requestAnimationFrame);
+        await nextFrame(); await nextFrame(); await nextFrame();
+        rig.prepareIntro();
+        renderer.render(scene, camera);
+        await nextFrame(); await nextFrame();
 
-        await ui.reveal();
-        rig.intro();
+       
       } catch (err) {
         console.error('[VEYRA] failed to load model', err);
         // Error handling bina loader ke console ya fallback ke through
       }
     }
-  window.requestAnimationFrame(() => {
-      setTimeout(boot, 50);
+    V.boot3D = () => new Promise((resolve) => {
+      // pehle loader ka aakhri frame screen pe aane do, phir heavy kaam
+      requestAnimationFrame(() => setTimeout(() => boot().then(resolve), 0));
     });
+
+           V.show3D = () => {
+      // loader upar jaa chuka hai, ab dheere se fade in
+      gsap.to(".hero-sec", { opacity: 1, duration: 1.5, ease: "power1.inOut" });
+
+      if (!rig) return;
+      stage.release();
+      ui.reveal();
+      rig.intro();
+    };
   });
 })((window.VEYRA = window.VEYRA || {}));

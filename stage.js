@@ -76,20 +76,32 @@
       tickFns.forEach((fn) => fn(now / 1000));
       renderer.render(scene, camera);
     }
-    function start() { if (!running && visible) { running = true; last = performance.now(); raf = requestAnimationFrame(frame); } }
-    function stop() { running = false; cancelAnimationFrame(raf); }
-    function setVisible(v) { visible = v; v ? start() : stop(); }
+        let onScreen = true;
+            let held = true;   // loader hatne tak 3D loop band
+    function release() { held = false; sync(); }
 
-    document.addEventListener('visibilitychange', () => setVisible(!document.hidden));
+    function start() {
+          if (held || running || !onScreen || document.hidden) return;
+      running = true;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    function sync() { (onScreen && !document.hidden) ? start() : stop(); }
+
+    document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([e]) => setVisible(e.isIntersecting && !document.hidden), { threshold: 0.02 }).observe(container);
+      new IntersectionObserver(([e]) => {
+        onScreen = e.isIntersecting;
+        sync();
+      }, { threshold: 0.02 }).observe(container);
     }
 
     return {
       renderer, scene, camera, controls, mobile, quality: Q,
       onResize: (fn) => listeners.push(fn),
       onTick: (fn) => tickFns.push(fn),
-      start, stop,
+      start, stop, release,
       get maxPixelRatio() { return maxPixelRatio; }
     };
   };

@@ -362,7 +362,7 @@ nav {
     width: 100%;
     height: 10vh;
     /* background-color: rgba(255, 0, 0, 0.473); */
-    padding: 0vw 1vh;
+    padding: 0vw 0.5vw;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -546,40 +546,44 @@ nav {
     color: #D9D6CF;
 
 }
+.dummy2{
+    width: 100%;
+    height: 20vh;
+     background: linear-gradient(
+      to bottom,
+      #EFE6DD 0vh,
+      #EFE6DD 45vh,
+      #E3DCCB 56vh,
+      #C6C5A4 68vh,
+      #9F9F7F 80vh,
+      #7B7A5A 92vh,
+      #65644A 104vh,
+      #5A583F 120vh
+    ) 0 -100vh / 100% 120vh no-repeat;
+}
 
 .information {
     width: 100%;
-    height: 100vh;
+     height: round(110vh, 1px);
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     /* background-color: red; */
-     /* background: linear-gradient(
-    to bottom,
-    #EFE6DD 0%,
-    #EFE6DD 50%,
-        #807d5c 70%,
-   
-    
-        #656347 80%,
-        #5A583F 90%
-); */
-     background: linear-gradient(
-    to bottom,
-    #EFE6DD 0%,
-    #EFE6DD 50%,
 
-        #c6c5a4 65%,
-        #747356 80%,
-   
-   
-   
-        #66654e 85%,
-        
-        #615f44 90%,
-        #5A583F 100%
-);
+background: linear-gradient(
+    to bottom,
+    #EFE6DD 0vh,
+    #EFE6DD 57vh,
+    #EBE2D9 63vh,
+    #D8D0C4 70vh,
+    #C0B9AB 77vh,
+    #A59F8E 84vh,
+    #898571 90vh,
+    #716E59 97vh,
+    #5E5C44 104vh,
+    #5A583F 110vh
+  );
     overflow: hidden;
 }
 
@@ -622,7 +626,7 @@ nav {
     width: 16vw;
     height: 17vw;
     top: 30%;
-    right: 14%;
+    right: 4vw;
 
 }
 
@@ -630,7 +634,7 @@ nav {
     width: 15vw;
     height: 21vw;
     top: 52%;
-    left: 12%;
+    left: 4vw;
 
 }
 
@@ -661,108 +665,95 @@ nav {
     font-family: excon;
 }
 
+
 .studio-head {
     width: 100%;
     height: 80vh;
+    box-sizing: border-box;
+    padding: 2vw 0;
     background-color: #5A583F;
-    
-    /* background-color: saddlebrown; */
+   
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    gap: 4vw;
-    padding: 2vw 0vw;
+    justify-content: space-between;   /* dono gap barabar */
+    gap: 2vh;
     position: relative;
     overflow: hidden;
 }
 
-.studio-head h2 {
-    font-family: xanh;
-    font-size: 2.5vw;
-    /* line-height: 3vw; */
-    color: #EFE6DD;
-    font-weight: 500;
-    text-align: center;
-    width: 70%;
+.std-hd-txt {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3vw;
+    position: relative;
     z-index: 2;
-
 }
 
 .studio-head h5 {
+    margin: 0;
+    width: 70%;
     font-family: excon;
     font-size: 1.2vw;
-    /* line-height: 3vw; */
-    color: #EFE6DD;
     font-weight: 300;
-    text-align: center;
-    width: 70%;
     letter-spacing: 1px;
-
+    text-align: center;
+    color: #EFE6DD;
 }
 
-.studioheadfooter {
+.studio-head h2 {
+    margin: 0;
+    width: 70%;
     font-family: xanh;
-    font-size: 2vw;
+    font-size: 2.5vw;
+    font-weight: 500;
+    text-align: center;
     color: #EFE6DD;
-    width: 100%;
-    height: 25vh;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    /* background-color: greenyellow; */
-
-    font-weight: 100;
 }
 
 .cursive-branding-wrapper {
     width: 100%;
-    height: 30vh;
+    flex: none;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    /* background-color: firebrick; */
 }
 
 .cursivebranding {
-    /* background-color: teal; */
-    width: fit-content;
-    height: 20vh;
-    font-family: mld;
-    font-size: 10vw;
-    /* color: #d0ba9d; */
-    color: #af8b6c;
-    font-weight: 50;
-    white-space: nowrap;
-    line-height: 0;
-    /* position: absolute; */
-    top: 40%;
-    left: 0%;
-    transform: translate(0%, -50%);
     display: flex;
-    align-items: center;
-    line-height: 0;
-    /* justify-content: center; */
-    gap: 0vw;
-    padding: 0vw 2vw;
-    animation-name: run;
-    animation-duration: 95s;
-    animation-iteration-count: infinite;
-    animation-timing-function: linear;
+    flex-shrink: 0;
+    width: max-content;
+    font-family: mld;
+    font-size: 26vw;                  /* cursive size yahan se */
+    color: #af8b6c;
+    white-space: nowrap;
+    animation: run 305s linear infinite;
 }
 
 .cursivebranding h1 {
+    margin: 0;
+    padding: 0 2vw 0 0;
+    font-size: 1em;
     font-weight: 50;
+    line-height: 1;
+    text-box: trim-both ex alphabetic;
+}
+
+.studio-head .studioheadfooter {
+    margin: 0;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    font-family: xanh;
+    font-size: 2vw;
+    font-weight: 100;
+    text-align: center;
+    color: #EFE6DD;
 }
 
 @keyframes run {
-    0% {
-        transform: translateX(0%);
-    }
-
-    100% {
-        transform: translateX(-50%);
-    }
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
 }
 
 .wave {
@@ -788,14 +779,18 @@ nav {
     align-items: center;
     justify-content: center;
     gap: 5vw;
-    padding: 2vw 2vw;
-     background: linear-gradient(
+    padding: 4vw 4vw;
+background: linear-gradient(
   to bottom,
-  #EFE6DD 45%,
-  #8c6b4ae8 90%,
-
-  /* #8c6b4a 95%, */
-  #8c6b4a 100%
+  #EFE6DD 60%,
+  #E9DFD4 65%,
+  #D8CABB 70%,
+  #C3B09C 75%,
+  #B0977F 80%,
+  #A08467 85%,
+  #957657 90%,
+  #8E6E4E 95%,
+  #8C6B4A 100%
 );
 }
 
@@ -1017,16 +1012,20 @@ gap: 1vw;
 .process-info {
     width: 100%;
     height: 100vh;
-    /* background-color:#8c6b4a; */
-background: linear-gradient(
+    
+  background: linear-gradient(
     to bottom,
-    #8c6b4a 0%,
-    #8c6b4a 65%,
-    #9b7d60 76%,
-    #ae9175 82%,
-    #d0b9a4 90%,
+    #8C6B4A 50%,
+    #8F6E4E 55%,
+    #9B7E61 62.5%,
+    #AB9278 69%,
+    #BEA994 75%,
+    #D0BFAF 81%,
+    #E0D3C6 87.5%,
+    #ECE3D9 95%,
     #EFE6DD 100%
-);
+  );
+
 
     position: relative;
     display: flex;
@@ -1034,7 +1033,7 @@ background: linear-gradient(
     align-items: flex-end;
     justify-content: center;
     margin-top: -5px;
-    padding: 1vw 0vw;
+    padding: 4vw 4vw;
     
 
 
@@ -1068,7 +1067,7 @@ background: linear-gradient(
     justify-content: flex-end;
     align-items: flex-start;
     gap: 1vw;
-    padding: 4vh 2vh 2vh 2vh;
+    padding: 0vh 2vw 0vh 0vh;
     position: relative;
 
    
@@ -1181,7 +1180,9 @@ background: linear-gradient(
     justify-content: center;
     padding: 2vh 2vh;
     position: relative;
-    border-right: 0.5px solid #efe6ddd5;
+    border-right: 1px solid #EFE6DD;
+    transition: all ease 0.3s;
+    color:  #EFE6DD;
 
 }
 .so::after{
@@ -1208,7 +1209,7 @@ background: linear-gradient(
     background: linear-gradient(
       
     to top,
-    #8c6b4a 0%,
+    #EFE6DD 60%,
     
     #EFE6DD 60%,
     #EFE6DD 100%
@@ -1226,7 +1227,7 @@ background: linear-gradient(
     text-align: left;
     font-family: jost;
     font-size: clamp(1.1rem,1.4vw,1.3rem);
-    color:#EFE6DD ;
+    
 
 }
 .step-txt h6{
@@ -1242,18 +1243,42 @@ background: linear-gradient(
     align-items: flex-end;
     justify-content: flex-end;
     font-weight: 100;
-    color: #EFE6DD;
+    
     line-height: 1;
     
     /* background-color: #342617; */
 
     
 }
+.stepone:hover{
+    background-color: #EFE6DD;
+    color: #5A583F;
+    
+}
+.steptwo:hover{
+    background-color: #EFE6DD;
+    color: #5A583F;
+    
+}
+.smallt4 h6 {
+     color: #5A583F;
+}
 .st{
     border-color: #5d412500;
 }
+.st h2{
+    color: #5A583F;
+    }
+    .st h6{
+    color: #5A583F;
+    }
+    .stn4{
+        color: #5A583F;
+    }
 .step-num h2{
     font-weight: 200;
+    
+
 }
 .steptwo{
     width: 50%;
@@ -1263,6 +1288,9 @@ background: linear-gradient(
     align-items: flex-end;
     justify-content: center;
     padding: 2vh 2vh;
+    color: #EFE6DD;
+    transition: all ease 0.3s;
+
     
 }
 .stp2{
@@ -1270,6 +1298,7 @@ background: linear-gradient(
 }
 .stn2{
     align-items: flex-end;
+    
 }
 .process-steps-rowtwo{
     width: 100%;
@@ -1287,12 +1316,7 @@ background: linear-gradient(
     /* border-bottom: 1px solid #EFE6DD; */
 }
 
-.process-steps-rowtwo h6{
-    color: #5d4125;
-}
-.process-steps-rowtwo h2{
-    color: #5d4125;
-}
+
 
 .aboutendtextbot {
     width: 50%;
@@ -1345,7 +1369,8 @@ background: linear-gradient(
 .page-project-overview {
     width: 100%;
     height: 330vh;
-    /* background-color: red; */
+
+
     position: relative;
     /* perspective: 1000px; 
     transform-style: preserve-3d; */
@@ -1432,7 +1457,7 @@ background: linear-gradient(
     height: 28vw;
     /* background-color: rgb(0, 51, 255); */
     position: absolute;
-    right: 1%;
+    right: 4vw;
     top: 5%;
     background-position: center;
     background-size: cover;
@@ -1461,7 +1486,7 @@ background: linear-gradient(
     height: 18vw;
     /* background-color: rgb(0, 51, 255); */
     position: absolute;
-    left: 1%;
+    left: 4vw;
     top: 25%;
     background-position: center;
     background-size: cover;
@@ -1475,7 +1500,7 @@ background: linear-gradient(
     height: 15vw;
     /* background-color: rgb(0, 51, 255); */
     position: absolute;
-    right: 1%;
+    right: 4vw;
     top: 82%;
     background-position: center;
     background-size: cover;
@@ -1489,7 +1514,7 @@ background: linear-gradient(
     height: 21vw;
     /* background-color: rgb(0, 51, 255); */
     position: absolute;
-    right: 5%;
+    right: 4vw;
     top: 53%;
     background-position: center;
     background-size: cover;
@@ -1499,11 +1524,11 @@ background: linear-gradient(
 }
 
 .poimage5 {
-    width: 23vw;
-    height: 26vw;
+    width: 20vw;
+    height: 23vw;
     /* background-color: rgb(0, 51, 255); */
     position: absolute;
-    left: 2%;
+    left: 4vw;
     top: 67%;
     background-position: center;
     background-size: cover;
@@ -1581,6 +1606,7 @@ background: linear-gradient(
 
 }
 
+
 .horizontalprojpage {
     display: flex;
     align-items: center;
@@ -1598,14 +1624,10 @@ background: linear-gradient(
     position: absolute;
     bottom: -25%;
     left: 110%;
-    
+    padding: 0vw 4vw 0vw 4vw;
     scale: 1;
-    /* rotate:10deg; */
     z-index: 3;
     filter: saturate(1);
-    
-
-
 }
 
 .hpp2 {
@@ -1620,6 +1642,7 @@ background: linear-gradient(
     /* rotate:10deg; */
     z-index: 4;
     filter: saturate(1);
+    padding: 0vw 4vw 0vw 4vw;
 
     /* transform-origin: bottom left; */
 
@@ -1638,6 +1661,7 @@ background: linear-gradient(
     /* rotate:10deg; */
     z-index: 5;
     /* filter: saturate(1); */
+    padding: 0vw 4vw 0vw 4vw;
 
     /* transform-origin: bottom left; */
 
@@ -2272,7 +2296,7 @@ opacity: 0;
     flex-direction: column;
     justify-content: flex-start;
     align-items: flex-start;
-    padding: 1vw;
+    padding: 4vw 4vw;
     left: 0%;
     position: relative;
     font-family:jost;
@@ -2305,7 +2329,7 @@ opacity: 0;
     align-items: flex-end;
     justify-content: center;
     gap: 1vw;
-    padding: 1vw;
+    padding: 4vw;
     position: relative;
 }
 
@@ -2314,10 +2338,10 @@ opacity: 0;
     height: 50vh;
     display: flex;
     align-items: flex-start;
-    justify-content: flex-end;
+    justify-content: center;
     flex-direction: column;
     gap: 2vw;
-    padding: 2vw;
+    
 }
 
 .last-proj-des-paras h5 {
@@ -2346,7 +2370,7 @@ opacity: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 1vw;
+    
 }
 
 .last-proj-des-img img {
@@ -2983,10 +3007,12 @@ footer{
     .vf-foot-main { grid-template-columns: 1fr 1fr; row-gap: 28px; }
     .vf-foot-main .vf-logo { grid-column: 1 / -1; }
     .vf-social { grid-column: 1 / -1; }
+    .vf-social svg { width: 1.8vh; height: 1.8vh; display: block; }
+    .vf-totop a { font-size: 1.6vh;}
 }
 @media (max-width: 600px) {
     .vf-lower { flex-direction: column; margin-top: 12px; }
-    .vf-lower p { margin-top: 0; }
+    .vf-lower p { margin-top: 0; max-width: 90%; }
 }
 @media (prefers-reduced-motion: reduce) {
     .vf-cta, .vf-pill { transition: none; }
@@ -4053,7 +4079,7 @@ margin-top: 0vh;
 }
 .behance-sec {
     width: 100%;
-    height: 100vh;
+    height: 80vh;
     /* background-color: rgb(215, 151, 151); */
     position: relative;
     isolation: isolate;

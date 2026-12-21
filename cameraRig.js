@@ -148,7 +148,14 @@
         });
       });
     }
-
+    function prepareIntro() {
+      const i = config.intro;
+      controls.enabled = false;
+      setLimits(FREE);
+      controls.minDistance = 0;
+      controls.maxDistance = Infinity;
+      setPose(new THREE.Vector3(...i.position), new THREE.Vector3(...i.target), i.fov);
+    }
     /** Cinematic opening: starts higher and further back, then settles into the wide view. */
     function intro() {
       const i = config.intro;
@@ -175,6 +182,6 @@
       }
     });
 
-    return { goTo, intro, update, get current() { return current; }, views };
+    return { goTo, intro, prepareIntro, update, get current() { return current; }, views };
   };
 })((window.VEYRA = window.VEYRA || {}));
