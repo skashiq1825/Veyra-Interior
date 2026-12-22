@@ -2554,7 +2554,134 @@ opacity: 0;
 
     pointer-events: none;
 }
+/* ===== VEYRA MOODBOARD STAMPS — style.css ke END mein paste karo =====
+   HTML mein koi change nahi. Sirf .behance-sec ke .card ko stamp ka look deta hai.
+   Aapki GSAP animation (position / rotate / opacity) bilkul nahi chhuti. */
 
+.behance-sec .card {
+    --k: 1vw;                              /* mobile par neeche 3vw ho jaata hai */
+    --paper: #8c6b4a;                      /* stamp ka rang */
+    --ink: #F6EFE8;                        /* frame ke text ka rang */
+    --n: calc(var(--k) * .55);             /* perforation hole ka radius */
+    --s: calc(var(--n) * 2.4);             /* kinare ki patti */
+    --p: calc(var(--k) * 1.9);             /* do holes ke beech ka gap */
+
+    padding: calc(var(--k) * 1.2) calc(var(--k) * 1.2) calc(var(--k) * 3);
+    border-radius: 0;
+    background: var(--paper);
+    -webkit-mask:
+        linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat,
+        radial-gradient(circle at 50% 0, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 50% 100%, #0000 var(--n), #000 calc(var(--n) + .5px)) bottom left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 0 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--s) var(--p) no-repeat round,
+        radial-gradient(circle at 100% 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top right / var(--s) var(--p) no-repeat round;
+    mask:
+        linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat,
+        radial-gradient(circle at 50% 0, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 50% 100%, #0000 var(--n), #000 calc(var(--n) + .5px)) bottom left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 0 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--s) var(--p) no-repeat round,
+        radial-gradient(circle at 100% 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top right / var(--s) var(--p) no-repeat round;
+}
+
+/* moodboard image poore stamp ke andar */
+.behance-sec .card img {
+    display: block;
+    border-radius: 0;
+    background: #fff;
+}
+
+/* sab stamps ka ek hi rang (brown). Badalna ho to upar .card mein --paper aur --ink badlo */
+
+/* stamp ke neeche wali patti: left mein naam, right mein number */
+.behance-sec .card::before,
+.behance-sec .card::after {
+    position: absolute;
+    bottom: calc(var(--k) * 1);
+    color: var(--ink);
+    line-height: 1;
+    pointer-events: none;
+}
+.behance-sec .card::before {
+    content: "VEYRA INTERIOR";
+    left: calc(var(--k) * 1.2);
+    font-family: jost;
+    font-size: calc(var(--k) * .62);
+    font-weight: 400;
+    letter-spacing: .3em;
+}
+.behance-sec .card::after {
+    right: calc(var(--k) * 1.2);
+    bottom: calc(var(--k) * .85);
+    font-family: xanh, Georgia, serif;
+    font-size: calc(var(--k) * 1.3);
+    letter-spacing: -.04em;
+}
+.behance-sec .first-card::after  { content: "01"; }
+.behance-sec .second-card::after { content: "02"; }
+.behance-sec .third-card::after  { content: "03"; }
+.behance-sec .fourth-card::after { content: "04"; }
+
+/* mobile: aapke cards 60vw ke hain (desktop 20vw), isliye sab 3x */
+@media (max-width: 600px) {
+    .behance-sec .card { --k: 3vw; }
+}
+/* ===== VEYRA EXPERIENCE STAMPS — style.css ke END mein paste karo =====
+   HTML mein koi change nahi. Sirf .exp-card ka look badalta hai —
+   size, padding, position, rotate, opacity (GSAP wali cheezein) bilkul nahi chhuti. */
+
+.experience-page .exp-card {
+    --k: 1vw;                              /* mobile par neeche ~3vw ho jaata hai */
+    --paper: #8c6b4a;                      /* stamp ka rang (moodboard wala same brown) */
+    --panel: #F6EFE8;                      /* andar ka cream panel */
+    --n: calc(var(--k) * .45);             /* perforation hole ka radius */
+    --s: calc(var(--n) * 2.4);             /* kinare ki patti */
+    --p: calc(var(--k) * 1.7);             /* do holes ke beech ka gap */
+
+    border: 0;
+    border-radius: 0;
+    background: var(--paper);
+    box-shadow: inset 0 0 0 calc(var(--k) * .1) rgba(60, 45, 30, .4);   /* overlap mein kinara alag dikhe */
+    -webkit-mask:
+        linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat,
+        radial-gradient(circle at 50% 0, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 50% 100%, #0000 var(--n), #000 calc(var(--n) + .5px)) bottom left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 0 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--s) var(--p) no-repeat round,
+        radial-gradient(circle at 100% 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top right / var(--s) var(--p) no-repeat round;
+    mask:
+        linear-gradient(#000 0 0) center / calc(100% - var(--s)) calc(100% - var(--s)) no-repeat,
+        radial-gradient(circle at 50% 0, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 50% 100%, #0000 var(--n), #000 calc(var(--n) + .5px)) bottom left / var(--p) var(--s) round no-repeat,
+        radial-gradient(circle at 0 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top left / var(--s) var(--p) no-repeat round,
+        radial-gradient(circle at 100% 50%, #0000 var(--n), #000 calc(var(--n) + .5px)) top right / var(--s) var(--p) no-repeat round;
+}
+
+/* andar ka cream panel + patli inner line (card ka text isi ke upar baithta hai) */
+.experience-page .exp-card::before {
+    content: "";
+    position: absolute;
+    inset: var(--k);
+    z-index: 0;
+    background: var(--panel);
+    box-shadow:
+        inset 0 0 0 calc(var(--k) * .28) var(--panel),
+        inset 0 0 0 calc(var(--k) * .28 + 1px) rgba(140, 107, 74, .65);
+    pointer-events: none;
+}
+.experience-page .exp-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* perforated kinaron ka shadow (card par seedha shadow mask se kat jaata hai, isliye poore stage par) */
+.experience-page .exp-stage {
+    filter: drop-shadow(0 .8vw 1.2vw rgba(60, 45, 30, .22));
+}
+
+/* mobile: aapke cards 65vw ke hain (desktop 22vw), isliye ~3x */
+@media (max-width: 599px) {
+    .experience-page .exp-card { --k: 2.95vw; }
+    .experience-page .exp-stage { filter: drop-shadow(0 2.4vw 3.6vw rgba(60, 45, 30, .22)); }
+}
 .card {
     width: 20vw;
     height: 30vw;
