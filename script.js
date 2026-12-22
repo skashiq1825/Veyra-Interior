@@ -1572,3 +1572,46 @@ box.addEventListener("pointerleave", () => {
         });
     }
 })();
+
+const mainNav = document.querySelector("nav:not(.menupagenav)");
+
+new IntersectionObserver(
+  ([entry]) => mainNav.classList.toggle("past-hero", !entry.isIntersecting),
+  { rootMargin: "-50% 0px 0px 0px" }
+).observe(document.querySelector(".heroo"));
+/* ===== DRAG HINT, mouse ke saath ===== */
+(() => {
+  const hero = document.querySelector(".hero");
+  const canvas = document.getElementById("scene");
+  if (!hero || !canvas || !matchMedia("(pointer: fine)").matches) return;
+
+  const tip = document.createElement("div");
+  tip.className = "drag-cursor";
+  tip.textContent = "Drag to look around";
+  document.body.appendChild(tip);
+
+  // duration badhaoge toh peeche-peeche zyada der se aayega
+  const moveX = gsap.quickTo(tip, "x", { duration: 0.45, ease: "power3" });
+  const moveY = gsap.quickTo(tip, "y", { duration: 0.45, ease: "power3" });
+
+  let startX = null, done = false;
+  const show = (on) => tip.classList.toggle("is-on", on && !done);
+
+  hero.addEventListener("pointermove", (e) => {
+    const x = e.clientX + 18, y = e.clientY + 18;
+    if (!tip.classList.contains("is-on")) gsap.set(tip, { x, y });
+    moveX(x);
+    moveY(y);
+    show(!e.target.closest(".panel")); // buttons pe hint nahi
+
+    if (startX !== null && Math.abs(e.clientX - startX) > 20) {
+      show(false);
+      done = true; // drag kar liya, ab dobara nahi aayega
+    }
+  });
+
+  canvas.addEventListener("pointerdown", (e) => { startX = e.clientX; });
+  window.addEventListener("pointerup", () => { startX = null; });
+  hero.addEventListener("pointerleave", () => show(false));
+  window.addEventListener("scroll", () => show(false), { passive: true });
+})();

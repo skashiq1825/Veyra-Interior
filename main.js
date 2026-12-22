@@ -1,5 +1,3 @@
-
-
 (function (V) {
   'use strict';
   const U = V.utils, C = V.CONFIG;
@@ -9,9 +7,34 @@
     const viewNames = Object.keys(C.views);
     let rig = null, lighting = null;
 
+    // ===== HERO TEXT =====
+    const heroText = document.querySelectorAll('.hero-eyebrow, .hero-typography h1, .hero-description');
+    gsap.set(heroText, { opacity: 0 });
+    const showText = (delay = 0) => gsap.to(heroText, { opacity: 1, duration: 0.8, delay, overwrite: true });
+    const hideText = () => gsap.to(heroText, { opacity: 0, duration: 0.5, overwrite: true });
+    const isWide = () => !rig || rig.current === 'wide';
+
+    const canvas = document.getElementById('scene');
+    let startX = null, hidden = false;
+    canvas.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+    window.addEventListener('pointermove', (e) => {
+      if (startX === null || hidden || Math.abs(e.clientX - startX) < 6) return;
+      hidden = true;
+      hideText();
+    });
+    const endDrag = () => {
+      startX = null;
+      if (hidden) { hidden = false; if (isWide()) showText(0.3); }
+    };
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
+
     const ui = V.createUI({
       views: C.views,
-      onView: (name) => rig && rig.goTo(name),
+      onView: (name) => {
+        if (rig) rig.goTo(name);
+        name === 'wide' ? showText(0.3) : hideText();
+      },
       onToggle: (name, on) => {
         if (!lighting) return;
         if (name === 'lights') lighting.setArtificial(on); else lighting.setDaylight(on);
@@ -82,26 +105,31 @@
   config: C
 };
         console.info('[VEYRA] model ready —', info.stats.meshes, 'meshes,', Math.round(info.stats.tris), 'triangles');
-                const nextFrame = () => new Promise(requestAnimationFrame);
+
+        // loader ke peeche 3D poora draw karke ek frame pe roko
+        const nextFrame = () => new Promise(requestAnimationFrame);
         await nextFrame(); await nextFrame(); await nextFrame();
         rig.prepareIntro();
         renderer.render(scene, camera);
         await nextFrame(); await nextFrame();
-
-       
       } catch (err) {
         console.error('[VEYRA] failed to load model', err);
         // Error handling bina loader ke console ya fallback ke through
       }
     }
+    // script.js ka loader inhe call karta hai
     V.boot3D = () => new Promise((resolve) => {
-      // pehle loader ka aakhri frame screen pe aane do, phir heavy kaam
       requestAnimationFrame(() => setTimeout(() => boot().then(resolve), 0));
     });
 
-           V.show3D = () => {
-      // loader upar jaa chuka hai, ab dheere se fade in
-      gsap.to(".hero-sec", { opacity: 1, duration: 1.5, ease: "power1.inOut" });
+    V.show3D = () => {
+      // opening: text neeche se aaye
+      gsap.fromTo(heroText, { y: 50, opacity: 0 },
+        { y: 0, opacity: 1, duration: 1, delay: 0.4, stagger: 0.15, ease: 'power3.out', overwrite: true });
+      gsap.to('.hero-sec', { opacity: 1, duration: 1.5, ease: 'power1.inOut' });
+      setTimeout(() => {
+        document.querySelectorAll('.behance-sec img').forEach((img) => img.decode().catch(() => {}));
+      }, 2000);
 
       if (!rig) return;
       stage.release();

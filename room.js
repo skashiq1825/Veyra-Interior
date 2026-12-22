@@ -293,10 +293,8 @@
     // ================= RIGHT WALL: base wall with an arch opening =================
     {
       const s = new THREE.Shape();
-      s.moveTo(0, 0); s.lineTo(6.0, 0); s.lineTo(6.0, TOP); s.lineTo(0, TOP); s.lineTo(0, 0);
-      const arch = new THREE.Path();
-      arch.moveTo(0.45, 0); arch.lineTo(0.45, 1.75); arch.absarc(1.0, 1.75, 0.55, Math.PI, 0, true); arch.lineTo(1.55, 0); arch.lineTo(0.45, 0);
-      s.holes.push(arch);
+      s.moveTo(0, 0); s.lineTo(0.45, 0); s.lineTo(0.45, 1.75); s.absarc(1.0, 1.75, 0.55, Math.PI, 0, true); s.lineTo(1.55, 0);
+      s.lineTo(6.0, 0); s.lineTo(6.0, TOP); s.lineTo(0, TOP); s.lineTo(0, 0);
       const g = new THREE.ExtrudeGeometry(s, { depth: 0.26, bevelEnabled: false, curveSegments: 24 });
       g.rotateY(-Math.PI / 2); g.translate(6.11, 0, 0);          // shape x -> world z, extrusion -> -x
       add(new THREE.Mesh(g, withRepeat(mats['adjacent wall'], 1, 1)), 'wall-right-arch');
@@ -305,10 +303,8 @@
     // ================= BROWN RAISED ARCH PANEL (frame around the arch) =================
     {
       const outer = new THREE.Shape();
-      outer.moveTo(0, 0); outer.lineTo(0, TOP); outer.lineTo(2.25, TOP); outer.lineTo(2.25, 0); outer.closePath();
-      const inner = new THREE.Path();
-      inner.moveTo(1.55, 0); inner.lineTo(1.55, 1.75); inner.absarc(1.0, 1.75, 0.55, 0, Math.PI, false); inner.lineTo(0.45, 0); inner.closePath();
-      outer.holes.push(inner);
+      outer.moveTo(0, 0); outer.lineTo(0.45, 0); outer.lineTo(0.45, 1.75); outer.absarc(1.0, 1.75, 0.55, Math.PI, 0, true); outer.lineTo(1.55, 0);
+      outer.lineTo(2.25, 0); outer.lineTo(2.25, TOP); outer.lineTo(0, TOP); outer.lineTo(0, 0);
       const g = new THREE.ExtrudeGeometry(outer, { depth: 0.08, bevelEnabled: false, curveSegments: 48 });
       g.rotateY(-Math.PI / 2); g.translate(5.85, 0, 0);
       const m = mats['adjacent wall'].clone(); m.side = THREE.DoubleSide;
