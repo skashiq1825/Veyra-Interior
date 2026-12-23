@@ -1462,42 +1462,128 @@ attachDragToTopCard();
 
 console.log("Spotlight script reached!");
 
+// ===== HPP1 / HPP2 / HPP3 : gooey liquid reveal =====
+const gooNoise = (() => {
+    const h = (x, y, z) => { const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return n - Math.floor(n); };
+    const mix = (a, b, t) => a + (b - a) * t;
+    return (x, y, z) => {
+        const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z);
+        let u = x - X, v = y - Y, w = z - Z;
+        u = u * u * (3 - 2 * u); v = v * v * (3 - 2 * v); w = w * w * (3 - 2 * w);
+        const layer = (k) => mix(mix(h(X, Y, k), h(X + 1, Y, k), u), mix(h(X, Y + 1, k), h(X + 1, Y + 1, k), u), v);
+        return mix(layer(Z), layer(Z + 1), w) * 2 - 1;
+    };
+})();
+
+// mouse ki screen position; scroll se yeh nahi badalti, page badalta hai
+let gooMouse = null;
+const gooTrack = (e) => { gooMouse = { x: e.clientX, y: e.clientY }; };
+window.addEventListener("pointermove", gooTrack, { passive: true });
+window.addEventListener("pointerdown", gooTrack, { passive: true });
+window.addEventListener("pointerup", (e) => { if (e.pointerType === "touch") gooMouse = null; });
+window.addEventListener("pointercancel", () => { gooMouse = null; });
+document.documentElement.addEventListener("pointerleave", () => { gooMouse = null; });
+
 document.querySelectorAll(".hppbottomimgbox").forEach((box) => {
 
-    const reveal = box.querySelector(".hpp-reveal");
+    const source = box.querySelector(".hpp-reveal");
 
-    if (!reveal) {
+    if (!source) {
         console.log("Reveal element missing!");
         return;
     }
 
-    console.log("Spotlight attached:", box);
+    // model image aur filter CSS se hi uthaye jaate hain
+    const style = getComputedStyle(source);
+    const img = new Image();
+    img.src = style.backgroundImage.replace(/^url\(["']?/, "").replace(/["']?\)$/, "");
+    source.style.display = "none";
 
-  box.addEventListener("pointermove", (e) => {
+    const canvas = document.createElement("canvas");
+    canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;";
+    canvas.style.filter = style.filter;
+    box.appendChild(canvas);
 
-    const rect = box.getBoundingClientRect();
+    const ctx = canvas.getContext("2d");
+    const mask = document.createElement("canvas");
+    const mctx = mask.getContext("2d");
 
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    reveal.style.opacity = "1";
-
-    gsap.to(reveal, {
-        clipPath: `circle(90px at ${x}px ${y}px)`,
-        duration: 0.3,
-        ease: "power2.out",
-        overwrite: "auto"
+    // box ke 3 kone: inse rotate / slide hote page pe bhi sahi jagah nikalti hai
+    const corners = [["0", "0"], ["100%", "0"], ["0", "100%"]].map(([l, t]) => {
+        const dot = document.createElement("i");
+        dot.style.cssText = `position:absolute;left:${l};top:${t};width:0;height:0;pointer-events:none;`;
+        box.appendChild(dot);
+        return dot;
     });
 
+    let sx = 0, sy = 0, size = 0, last = performance.now();
+
+    function draw(now) {
+        requestAnimationFrame(draw);
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+
+        // har frame check: cursor ke neeche abhi yeh box hai ya nahi
+        const hover = !!gooMouse && box.contains(document.elementFromPoint(gooMouse.x, gooMouse.y));
+        if (!hover && size === 0) return;
+        if (gooMouse) {
+            if (size === 0) { sx = gooMouse.x; sy = gooMouse.y; }
+            sx += (gooMouse.x - sx) * 0.12;
+            sy += (gooMouse.y - sy) * 0.12;
+        }
+        size = Math.max(0, Math.min(1, size + (hover ? dt / 0.8 : -dt / 0.7)));
+        const w = box.clientWidth, hgt = box.clientHeight;
+        if (canvas.width !== w || canvas.height !== hgt) { canvas.width = w; canvas.height = hgt; }
+        ctx.clearRect(0, 0, w, hgt);
+
+        // screen position ko box ke andar ki position mein badlo
+        const [o, r, b] = corners.map((c) => c.getBoundingClientRect());
+        const ux = r.left - o.left, uy = r.top - o.top, vx = b.left - o.left, vy = b.top - o.top;
+        const det = ux * vy - uy * vx;
+        if (!det) return;
+        const dx = sx - o.left, dy = sy - o.top;
+        const x = ((dx * vy - dy * vx) / det) * w;
+        const y = ((ux * dy - uy * dx) / det) * hgt;
+
+        if (size > 0 && img.naturalWidth) {
+            // blob ka size: 0.08 badhao to bada, ghatao to chhota
+            const R = Math.max(70, w * 0.08); // poora size, noise aur mask isi pe fixed
+            const ease = size * size * (3 - 2 * size); // 0 se 1
+            const reach = R * 1.7;
+            const cell = Math.max(2, reach / 90); // mask ka ek pixel
+            const n = Math.ceil((reach * 2) / cell);
+            mask.width = mask.height = n;
+            const data = mctx.createImageData(n, n);
+            const t = now / 1400;
+            const left = x - reach, top = y - reach;
+
+            for (let j = 0; j < n; j++) {
+                for (let i = 0; i < n; i++) {
+                    const px = left + i * cell, py = top + j * cell;
+                    let k = Math.max(0, 1 - Math.hypot(px - x, py - y) / (reach * ease));
+                    if (!k) continue;
+                    k = k * k * (3 - 2 * k);
+                    const s = R * 0.55;
+                    const noise = gooNoise(px / s, py / s, t) * 0.8 + gooNoise(px / s * 2.1, py / s * 2.1, t * 1.6) * 0.35;
+                    const value = k + noise * k * (1 - k * 0.6) * 1.15 * ease; // chhota hote hue kinare shaant
+                    data.data[(j * n + i) * 4 + 3] = Math.max(0, Math.min(1, (value - 0.46) / 0.08)) * 255;
+                }
+            }
+            mctx.putImageData(data, 0, 0);
+            canvas.style.opacity = Math.min(1, ease * 2.5); // aakhir mein narmi se fade
+
+            ctx.drawImage(mask, left, top, n * cell, n * cell);
+            ctx.globalCompositeOperation = "source-in";
+            const scale = Math.max(w / img.naturalWidth, hgt / img.naturalHeight); // background-size: cover
+            const iw = img.naturalWidth * scale, ih = img.naturalHeight * scale;
+            ctx.drawImage(img, (w - iw) / 2, (hgt - ih) / 2, iw, ih);
+            ctx.globalCompositeOperation = "source-over";
+        }
+    }
+
+    requestAnimationFrame(draw);
+
 });
-
-box.addEventListener("pointerleave", () => {
-
-    reveal.style.opacity = "0";
-
-});
-
-}); 
 
 /* ===== VEYRA ENQUIRY — script.js ke END mein paste karo (ya alag file banake </body> se pehle) ===== */
 (function () {

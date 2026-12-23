@@ -195,24 +195,6 @@ body {
     visibility: hidden !important;
 }
 
-@media (max-width: 640px) {
-    .hero-typography h1 {
-        font-size: 11vw;
-    }
-
-    .hero-typography h1 span {
-        display: block;
-    }
-
-    .hero .seg__label {
-        display: none;
-    }
-
-    .hero .seg__btn {
-        padding: 0 14px;
-        font-size: 14px;
-    }
-}
 
 /* ===== HERO TEXT: jost + xanh ===== */
 .hero-typography p {
@@ -231,7 +213,7 @@ body {
     font-size: min(6.4vw, 10vh);
     font-weight: 600;
     letter-spacing: -.04em;
-    color:#ffffff;
+    color: #ffffff;
     line-height: 1;
 
     -webkit-text-stroke: 1.2px currentColor;
@@ -259,15 +241,7 @@ body {
     display: none;
 }
 
-@media (max-width: 640px) {
-    .hero-typography h1 {
-        font-size: 10vw;
-    }
 
-    .hero-typography h1 span {
-        display: block;
-    }
-}
 
 .hero-sec {
     width: 100%;
@@ -533,7 +507,7 @@ nav {
     justify-content: space-between;
     position: fixed;
     top: 0%;
-    z-index: 4;
+    z-index: 10;
 }
 
 .logo-veyra {
@@ -854,7 +828,7 @@ nav {
     align-items: center;
     gap: 3vw;
     position: relative;
-    z-index: 2;
+    z-index: 1;
 }
 
 .studio-head h5 {
@@ -909,7 +883,7 @@ nav {
     margin: 0;
     width: 100%;
     position: relative;
-    z-index: 2;
+    z-index: 0;
     font-family: xanh;
     font-size: 2vw;
     font-weight: 100;
@@ -2163,80 +2137,7 @@ nav {
     background: #555447;
 }
 
-@media (max-width: 599px) {
 
-    .experience-page {
-        height: 100vh;
-    }
-
-    .experience-title-box {
-        padding: 8vw 5vw;
-    }
-
-    .experience-title-box h1 {
-        font-size: 9vw;
-    }
-
-    .experience-title-box h5 {
-        font-size: 3vw;
-    }
-
-    .exp-about {
-        width: 85%;
-        font-size: 3.5vw;
-        top: 22%;
-    }
-
-    .exp-stage {
-        top: 30%;
-        height: 60%;
-    }
-
-    .exp-card {
-        width: 65vw;
-        height: 90vw;
-        border-radius: 3vw;
-        padding: 5vw;
-    }
-
-    .exp-card-content span {
-        font-size: 2.5vw;
-    }
-
-    .exp-card-content h2 {
-        font-size: 9vw;
-        margin-top: 8vw;
-    }
-
-    .exp-card-content p {
-        font-size: 3vw;
-        margin-top: 5vw;
-    }
-
-    .exp-card-footer {
-        font-size: 2.5vw;
-        padding-top: 3vw;
-    }
-
-    .exp-navigation {
-        gap: 5vw;
-    }
-
-    .exp-navigation button {
-        width: 9vw;
-        height: 9vw;
-        font-size: 4vw;
-    }
-
-    .exp-dots {
-        gap: 2vw;
-    }
-
-    .exp-dot {
-        width: 2vw;
-        height: 2vw;
-    }
-}
 
 .experience-title-box {
     display: none;
@@ -2502,7 +2403,7 @@ nav {
     left: 0%;
     position: relative;
     font-family: jost;
-    font-size: 2.1vw;
+    font-size: 3.6vw;
     color: #5A583F;
 
     /* transform: translate(0%,-50%); */
@@ -2515,14 +2416,22 @@ nav {
     font-weight: 100;
     position: relative;
     font-family: xanh;
+    letter-spacing: -2px;
+    list-style: none;
+    color: #5A583F;
+
 
 }
 
 .default-txt h4 {
-    font-weight: 200;
+    font-weight: 300;
     position: relative;
-    font-size: 6vw;
+    font-size: 4vw;
+    line-height: 0.5;
     font-style: italic;
+    color: #5a583fda;
+
+    
 }
 
 
@@ -2828,11 +2737,7 @@ nav {
 }
 
 /* mobile: aapke cards 60vw ke hain (desktop 20vw), isliye sab 3x */
-@media (max-width: 600px) {
-    .behance-sec .card {
-        --k: 3vw;
-    }
-}
+
 
 /* ===== VEYRA EXPERIENCE STAMPS — style.css ke END mein paste karo =====
    HTML mein koi change nahi. Sirf .exp-card ka look badalta hai —
@@ -2872,11 +2777,7 @@ nav {
 }
 
 /* mobile: aapke cards 65vw ke hain (desktop 22vw), isliye ~3x */
-@media (max-width: 599px) {
-    .experience-page .exp-card {
-        --k: 2.95vw;
-    }
-}
+
 
 /* purana shadow kahin aur bacha ho to band */
 .experience-page .exp-stage {
@@ -3385,72 +3286,6 @@ footer {
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 900px) {
-    .vf {
-        height: auto;
-        min-height: 80vh;
-    }
-
-    .vf-top {
-        grid-template-columns: 1fr auto;
-    }
-
-    .vf-tagline {
-        display: none;
-    }
-
-    .vf-contact {
-        grid-template-columns: 1fr;
-        padding: 48px 0;
-    }
-
-    .vf-cta {
-        justify-self: start;
-    }
-
-    .vf-arc {
-        display: none;
-    }
-
-    .vf-l2 {
-        margin-left: 0;
-    }
-
-    .vf-foot-main {
-        grid-template-columns: 1fr 1fr;
-        row-gap: 28px;
-    }
-
-    .vf-foot-main .vf-logo {
-        grid-column: 1 / -1;
-    }
-
-    .vf-social {
-        grid-column: 1 / -1;
-    }
-
-    .vf-social svg {
-        width: 1.8vh;
-        height: 1.8vh;
-        display: block;
-    }
-
-    .vf-totop a {
-        font-size: 1.6vh;
-    }
-}
-
-@media (max-width: 600px) {
-    .vf-lower {
-        flex-direction: column;
-        margin-top: 12px;
-    }
-
-    .vf-lower p {
-        margin-top: 0;
-        max-width: 90%;
-    }
-}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -3899,36 +3734,7 @@ footer {
 }
 
 /* ---------- responsive ---------- */
-@media (max-width: 900px) {
-    .letsbeginboxwrapper {
-        flex-direction: column;
-        height: auto;
-        min-height: 100vh;
-        padding: 10vh 5vw;
-        gap: 6vh;
-    }
 
-    .en-board {
-        --u: 2.3vw;
-        flex: none;
-        width: 100%;
-        height: 105vw;
-    }
-
-    .en-stampwrap {
-        width: min(90vw, 460px);
-    }
-
-    .en-panel {
-        max-height: none;
-    }
-
-    .en-postmark {
-        width: 34vw;
-        right: -4vw;
-        top: -7vw;
-    }
-}
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -4261,25 +4067,7 @@ nav.past-hero .nav-links {
     overflow-wrap: anywhere;
 }
 
-@media(max-width: 600px) {
-    .hero-sec #topbar {
-        top: 14px;
-        left: 14px;
-        right: 14px;
-    }
 
-    .hero-sec #instructions {
-        left: 14px;
-        bottom: 14px;
-        font-size: 10px;
-    }
-
-    .hero-sec .brand {
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-}
 
 
 
@@ -4401,7 +4189,7 @@ button {
 
 .nav {
     position: absolute;
-    z-index: 3;
+    z-index: 10;
     inset: 0 0 auto 0;
     display: flex;
     justify-content: space-between;
@@ -4839,7 +4627,7 @@ html:not(.is-ready) [data-reveal] {
         justify-content: space-between;
         position: fixed;
         top: 0%;
-        z-index: 4;
+        z-index: 10;
         background: #efe6dd01;
         backdrop-filter: blur(15px);
         -webkit-backdrop-filter: blur(15px);
@@ -4969,7 +4757,7 @@ html:not(.is-ready) [data-reveal] {
 
         font-weight: 400;
 
-        z-index: 3;
+        z-index: 1;
         line-height: 1.4;
 
     }
@@ -5085,7 +4873,7 @@ html:not(.is-ready) [data-reveal] {
 
     }
 
-    .studioheadfooter {
+    .studio-head .studioheadfooter {
         width: 90%;
         height: 30vh;
         /* background-color: yellow; */
@@ -5118,20 +4906,20 @@ html:not(.is-ready) [data-reveal] {
         /* width: fit-content; */
         height: 25vh;
         font-family: mld;
-        font-size: clamp(11rem, 31vw, 12rem);
+        font-size: clamp(19rem, 38vw, 24rem);
 
         color: #af8b6c;
 
         font-weight: 20;
         white-space: nowrap;
-        line-height: 0;
+
         /* position: absolute; */
         /* top: 40%; */
         left: 0%;
         transform: translate(0%, -50%);
         display: flex;
         align-items: center;
-        line-height: 0;
+
         /* justify-content: center; */
         gap: 0vw;
         padding: 2vw 2vw;
@@ -5802,7 +5590,7 @@ html:not(.is-ready) [data-reveal] {
         transform: translate(-50%, 0%);
         z-index: 10;
         pointer-events: none;
-        
+
     }
 
     .hero-typography h1 {
@@ -6296,13 +6084,295 @@ html:not(.is-ready) [data-reveal] {
     }
 
     .hero .panel {
-       bottom: 70px;
+        bottom: 70px;
         display: flex;
         justify-content: center;
         background: none;
         border: 0;
         padding: 0;
         z-index: 6;
+    }
+}
+
+@media(max-width: 600px) {
+    .hero-sec #topbar {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+    }
+
+    .hero-sec #instructions {
+        left: 14px;
+        bottom: 14px;
+        font-size: 10px;
+    }
+
+    .hero-sec .brand {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+}
+@media (max-width: 900px) {
+    .letsbeginboxwrapper {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        padding: 10vh 5vw;
+        gap: 6vh;
+    }
+
+    .en-board {
+        --u: 2.3vw;
+        flex: none;
+        width: 100%;
+        height: 105vw;
+    }
+
+    .en-stampwrap {
+        width: min(90vw, 460px);
+    }
+
+    .en-panel {
+        max-height: none;
+    }
+
+    .en-postmark {
+        width: 34vw;
+        right: -4vw;
+        top: -7vw;
+    }
+}
+@media (max-width: 900px) {
+    .vf {
+        height: auto;
+        min-height: 80vh;
+    }
+
+    .vf-top {
+        grid-template-columns: 1fr auto;
+    }
+
+    .vf-tagline {
+        display: none;
+    }
+
+    .vf-contact {
+        grid-template-columns: 1fr;
+        padding: 48px 0;
+    }
+
+    .vf-cta {
+        justify-self: start;
+    }
+
+    .vf-arc {
+        display: none;
+    }
+
+    .vf-l2 {
+        margin-left: 0;
+    }
+
+    .vf-foot-main {
+        grid-template-columns: 1fr 1fr;
+        row-gap: 28px;
+    }
+
+    .vf-foot-main .vf-logo {
+        grid-column: 1 / -1;
+    }
+
+    .vf-social {
+        grid-column: 1 / -1;
+    }
+
+    .vf-social svg {
+        width: 1.8vh;
+        height: 1.8vh;
+        display: block;
+    }
+
+    .vf-totop a {
+        font-size: 1.6vh;
+    }
+}
+
+@media (max-width: 600px) {
+    .vf-lower {
+        flex-direction: column;
+        margin-top: 12px;
+    }
+
+    .vf-lower p {
+        margin-top: 0;
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 640px) {
+    .hero-typography h1 {
+        font-size: 11vw;
+    }
+
+    .hero-typography h1 span {
+        display: block;
+    }
+
+    .hero .seg__label {
+        display: none;
+    }
+
+    .hero .seg__btn {
+        padding: 0 14px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .studio-head {
+        height: 98vh;
+        padding: 5vh 0 4vh;
+        gap: 0;
+        justify-content: space-between;
+    }
+
+    .studio-head .std-hd-txt {
+        height: auto;
+        gap: 3vh;
+        padding: 0;
+    }
+
+    .studio-head h2,
+    .studio-head .studioheadfooter {
+        text-box: trim-both cap alphabetic;
+    }
+
+    .studio-head .cursive-branding-wrapper {
+        flex: 1;
+        /* upar-neeche ki bachi jagah barabar baantega */
+        height: auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .studio-head .cursivebranding {
+        height: auto;
+        padding: 0;
+        transform: none;
+        /* purana translate hata diya */
+        align-items: center;
+        font-size: clamp(19rem, 38vw, 24rem);
+        /* size yahin se badlo */
+    }
+
+    .studio-head .cursivebranding h1 {
+        margin: 0;
+        padding-right: 4vw;
+        line-height: 1;
+        text-box: trim-both ex alphabetic;
+    }
+
+    .studio-head .studioheadfooter {
+        height: auto;
+        padding: 0;
+        display: block;
+        width: 90%;
+    }
+}
+@media (max-width: 599px) {
+
+    .experience-page {
+        height: 100vh;
+    }
+
+    .experience-title-box {
+        padding: 8vw 5vw;
+    }
+
+    .experience-title-box h1 {
+        font-size: 9vw;
+    }
+
+    .experience-title-box h5 {
+        font-size: 3vw;
+    }
+
+    .exp-about {
+        width: 85%;
+        font-size: 3.5vw;
+        top: 22%;
+    }
+
+    .exp-stage {
+        top: 30%;
+        height: 60%;
+    }
+
+    .exp-card {
+        width: 65vw;
+        height: 90vw;
+        border-radius: 3vw;
+        padding: 5vw;
+    }
+
+    .exp-card-content span {
+        font-size: 2.5vw;
+    }
+
+    .exp-card-content h2 {
+        font-size: 9vw;
+        margin-top: 8vw;
+    }
+
+    .exp-card-content p {
+        font-size: 3vw;
+        margin-top: 5vw;
+    }
+
+    .exp-card-footer {
+        font-size: 2.5vw;
+        padding-top: 3vw;
+    }
+
+    .exp-navigation {
+        gap: 5vw;
+    }
+
+    .exp-navigation button {
+        width: 9vw;
+        height: 9vw;
+        font-size: 4vw;
+    }
+
+    .exp-dots {
+        gap: 2vw;
+    }
+
+    .exp-dot {
+        width: 2vw;
+        height: 2vw;
+    }
+}
+@media (max-width: 600px) {
+    .behance-sec .card {
+        --k: 3vw;
+    }
+}
+@media (max-width: 599px) {
+    .experience-page .exp-card {
+        --k: 2.95vw;
+    }
+}
+@media (max-width: 640px) {
+    .hero-typography h1 {
+        font-size: 10vw;
+    }
+
+    .hero-typography h1 span {
+        display: block;
     }
 }
 
