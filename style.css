@@ -216,19 +216,24 @@ body {
 
 /* ===== HERO TEXT: jost + xanh ===== */
 .hero-typography p {
-    font-family: jost, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: .34em;
-    color: #4a2f1a;
+    font-family: mld;
+    font-size: 8vw;
+    font-weight: 400;
+    text-transform: lowercase;
+    letter-spacing: 0;
+    color: #4c3b27;
+    line-height: 1;
+    margin-top: -4vw;
 }
 
 .hero-typography h1 {
-    font-family: xanh, monospace;
-    font-size: min(5.4vw, 10vh);
-    font-weight: 400;
+    font-family: italiana;
+    font-size: min(6.4vw, 10vh);
+    font-weight: 600;
     letter-spacing: -.04em;
-    color: #24180d;
+    color:#ffffff;
+    line-height: 1;
+
     -webkit-text-stroke: 1.2px currentColor;
     /* xanh mein bold nahi hota */
 }
@@ -2757,7 +2762,7 @@ nav {
 .behance-sec .card {
     --k: 1vw;
     /* mobile par neeche 3vw ho jaata hai */
-    --paper: #8c6b4a2d;
+    --paper: #DED0C3;
     /* stamp ka rang */
     --ink: #F6EFE8;
     /* frame ke text ka rang */
@@ -2931,7 +2936,7 @@ nav {
     justify-content: center;
     font-family: xanh;
     font-style: italic;
-    font-size: 5vw;
+    font-size: 4vw;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -4502,7 +4507,7 @@ h1 em {
     padding: 5px;
     gap: 4px;
     border-radius: 999px;
-    background: rgba(36, 31, 26, .42);
+    background: rgba(36, 31, 26, 0.113);
     border: 1px solid rgba(249, 244, 238, .22);
     backdrop-filter: blur(14px) saturate(1.2);
     -webkit-backdrop-filter: blur(14px) saturate(1.2);
@@ -5797,7 +5802,7 @@ html:not(.is-ready) [data-reveal] {
         transform: translate(-50%, 0%);
         z-index: 10;
         pointer-events: none;
-        color: rgb(97, 70, 39);
+        
     }
 
     .hero-typography h1 {
