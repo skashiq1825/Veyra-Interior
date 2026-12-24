@@ -236,6 +236,14 @@
 
     mat('left wall', { map: loadTex('wall_lime.jpg', 2, 2), roughness: 0.9 });
 
+    // painting artwork (cropped to the frame, never stretched)
+    mats.painting.map = new THREE.TextureLoader().load('./MODELSWEBSITE/Color_A01.jpg', (t) => {
+      const r = (t.image.width / t.image.height) / (0.84 / 1.28);   // image shape / frame shape
+      t.repeat.set(Math.min(1, 1 / r), Math.min(1, r));
+      t.offset.set((1 - t.repeat.x) / 2, (1 - t.repeat.y) / 2);
+    });
+    mats.painting.map.encoding = THREE.sRGBEncoding;
+
     // right wall + brown arch panel (wood)
     mat('adjacent wall', { map: loadTex('wood.jpg', 2, 2), bumpMap: loadTex('wood.jpg', 2, 2), bumpScale: 0, roughness: 0.9 });
 
@@ -270,14 +278,122 @@
     slab(0, 8.5, -0.1, 0, 0, 6.0, mats['Dunstone floor'], 'floor');
     slab(0.23, 5.85, -0.1, 0, 6.0, 9.18, withRepeat(mats['Dunstone floor'], 5, 3), 'courtyard-floor');
 
-    // ================= COURTYARD CENTER PLANTER PANEL =================
-    slab(
-      0.65, 3.35,       // X position (left to right)
-      0.00, 0.01,       // Y position (panel height)
-      7.05, 7.95,       // Z position (front to back)
-      mats['ground floor'],
-      'courtyard-center-planter-panel'
-    );
+    // ================= COURTYARD PLANTER (banana plant, fan palms, grasses, rocks) =================
+    {
+      const gr = new THREE.Group(); gr.name = 'courtyard-planter'; root.add(gr);
+      const std = (name, color, o) => new THREE.MeshStandardMaterial(Object.assign(
+        { name, color: new THREE.Color(color).convertSRGBToLinear(), roughness: 0.8 }, o));
+      const keep = (mesh) => { mesh.userData.noOutline = true; return mesh; };
+
+      // positions, sizes and shapes measured from plants.glb (cm). The GLB itself is NOT loaded.
+      const DATA = {"blades":[[[116,287,775,129,270,765],[104,256,769,139,243,757],[107,206,775,138,208,750],[109,196,778,140,192,750],[120,156,791,142,147,751],[129,132,799,140,121,758],[148,103,797,142,112,760],[145,95,810,156,75,770],[163,51,812,160,55,780]],[[159,38,802,174,45,816],[157,50,785,173,67,801],[158,57,776,175,77,792],[161,62,767,175,94,777],[166,82,744,177,99,772],[172,87,735,180,111,756],[176,99,723,181,119,747],[188,107,712,186,130,731],[195,118,703,191,138,718]],[[126,309,755,166,314,756],[126,288,764,178,290,762],[130,279,769,187,269,764],[141,244,779,193,246,768],[146,224,781,193,232,773],[150,193,791,198,192,780],[150,165,794,197,184,782],[158,139,798,195,144,788],[158,133,799,193,130,786]],[[118,30,870,129,23,876],[122,50,862,136,30,874],[124,55,857,142,39,872],[131,60,848,147,36,867],[136,64,842,151,41,862],[137,64,840,158,45,855],[143,66,835,168,55,848],[151,61,827,173,53,841],[161,53,822,177,50,831]],[[223,96,793,204,102,780],[230,112,794,204,116,779],[242,132,793,212,141,771],[246,144,791,214,147,770],[259,168,785,221,164,768],[263,177,782,238,190,761],[274,200,774,243,204,758],[278,207,771,256,222,749],[286,222,762,262,229,745]],[[226,112,766,240,110,800],[236,124,758,251,122,800],[242,128,754,266,128,797],[260,150,747,278,143,792],[266,159,746,291,156,785],[281,174,740,309,173,775],[300,198,733,318,182,772],[314,206,729,330,199,764],[326,214,725,344,211,753]],[[176,93,774,213,95,783],[175,106,763,218,114,778],[176,111,758,224,112,768],[181,134,744,227,128,758],[184,145,740,230,141,748],[191,172,720,233,160,731],[193,183,714,235,170,724],[199,193,703,236,187,714],[204,202,693,237,201,698]],[[118,158,855,138,159,872],[120,154,848,148,151,860],[127,138,835,155,142,853],[128,129,830,158,136,848],[134,123,826,167,118,839],[145,100,814,172,113,838],[145,97,814,178,96,831],[153,84,811,180,88,825],[160,71,810,182,78,822]],[[99,238,841,108,241,870],[112,226,830,122,230,861],[118,210,820,128,208,857],[124,192,814,136,195,853],[129,186,813,155,173,845],[138,170,808,161,160,840],[145,149,804,165,148,839],[154,131,803,170,130,831],[159,116,805,171,112,828]],[[81,201,765,84,204,794],[93,187,763,91,197,796],[97,180,764,106,180,797],[110,159,764,110,167,798],[114,151,765,126,143,804],[126,129,768,132,127,806],[130,118,768,133,122,806],[138,99,775,141,106,804],[141,85,779,144,87,802]],[[202,42,802,201,43,782],[212,48,807,208,44,780],[221,50,809,217,44,780],[224,51,809,228,36,781],[234,50,809,238,35,785],[240,46,808,244,27,781],[246,40,810,251,28,782],[258,36,805,257,21,784],[265,18,800,262,14,788]],[[59,26,836,75,13,865],[66,38,825,81,34,875],[69,42,824,94,46,874],[80,54,816,98,53,872],[89,48,812,112,63,868],[94,65,810,118,69,865],[117,55,801,125,73,861],[127,53,802,141,77,848],[145,35,804,149,70,844]],[[176,132,775,206,126,797],[177,138,774,207,140,799],[178,163,765,216,178,797],[184,190,763,220,186,796],[192,219,753,226,224,787],[194,238,747,232,237,784],[199,272,732,234,259,776],[202,281,726,232,280,768],[210,300,720,232,304,754]],[[62,107,807,70,107,848],[72,117,799,74,111,851],[84,125,796,88,120,853],[90,128,794,94,125,852],[98,121,792,110,132,852],[117,137,789,117,136,851],[125,128,787,135,140,844],[138,117,791,144,138,840],[147,103,792,152,130,837]],[[38,189,831,29,185,799],[50,180,832,46,173,793],[64,172,832,58,157,789],[82,149,831,67,148,788],[96,138,830,86,132,784],[106,123,830,98,119,782],[120,106,829,110,105,781],[126,102,828,121,109,782],[137,90,822,130,91,785]],[[216,85,762,232,93,790],[218,88,752,240,98,787],[226,91,744,251,100,781],[232,95,740,257,103,776],[242,101,735,273,110,763],[256,109,726,280,113,758],[263,114,721,289,120,750],[274,120,715,297,123,743],[287,123,710,299,131,736]]],"ribs":[[[136,328,740],[154,253,748],[166,192,760],[177,99,787],[180,35,801],[178,-24,802]],[[132,37,864],[158,56,837],[161,54,834],[172,43,822],[175,36,817],[178,23,811],[181,4,807]],[[182,-28,797],[192,20,795],[208,68,786],[216,84,780],[264,180,752],[289,231,738]],[[187,-2,797],[201,46,792],[214,75,786],[248,116,773],[275,144,763],[303,173,751],[334,202,738]],[[182,-12,802],[183,31,796],[189,73,781],[195,100,764],[203,130,742],[210,161,719],[219,193,693]],[[123,158,871],[137,128,855],[146,106,844],[170,52,815],[180,14,803],[179,-18,798]],[[93,239,864],[114,196,850],[128,164,841],[164,85,817],[178,29,807],[179,-17,801]],[[61,208,779],[87,161,782],[135,73,791],[143,59,791],[160,15,793],[165,-28,794]],[[177,4,790],[184,23,793],[192,33,792],[203,39,793],[215,43,793],[252,25,794]],[[89,31,847],[122,56,830],[139,47,820],[152,32,814],[158,19,810],[164,-1,806],[171,-32,801]],[[169,-23,796],[177,35,796],[193,96,785],[218,184,758],[226,243,741],[231,317,720]],[[33,177,817],[64,149,813],[93,121,810],[119,94,808],[151,55,806],[163,27,804],[175,-17,803]],[[181,30,798],[194,55,788],[204,69,780],[229,85,764],[249,96,752],[270,107,738],[292,116,723]]],"palm":[[103,48,712,16,20,-30,-31,22,-2],[100,38,743,15,-7,-15,-11,1,-11],[136,60,731,-2,-23,-42,-26,-36,21]]};
+      gr.scale.setScalar(0.83);                      // fits the whole planter inside the window
+      gr.position.set(-0.047, 0.012, 1.084);
+
+      const soil = std('planter soil', 0x42372f), edge = std('planter edge', 0x3d3a3c);
+      keep(slab(0.89, 4.0, -0.012, -0.002, 7.16, 8.3, soil, 'soil', gr));
+      [[0.84, 4.05, 7.12, 7.16], [0.84, 4.05, 8.3, 8.34], [0.84, 0.89, 7.16, 8.3], [4.0, 4.05, 7.16, 8.3]]
+        .forEach((b) => keep(slab(b[0], b[1], -0.012, 0.008, b[2], b[3], edge, 'border', gr)));
+
+      // all foliage goes into ONE mesh (vertex colours) = one draw call
+      const P = [], C = [];
+      let seed = 11;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
+      const tri = (a, b, c, col) => [a, b, c].forEach((v) => { P.push(v.x, v.y, v.z); C.push(col.r, col.g, col.b); });
+      const quad = (a, b, c, d, col) => { tri(a, b, c, col); tri(a, c, d, col); };
+      const tone = (hex) => new THREE.Color(hex).offsetHSL(0, 0, (rnd() - 0.5) * 0.06).convertSRGBToLinear();
+      const stalk = (from, to, r, col) => {
+        const s = V3(r, 0, 0), t = V3(0, 0, r);
+        [s, t].forEach((o) => quad(from.clone().sub(o), from.clone().add(o),
+          to.clone().addScaledVector(o, 0.4), to.clone().addScaledVector(o, -0.4), col));
+      };
+
+      const pt = (r, o) => V3(r[o] / 100, r[o + 1] / 100, r[o + 2] / 100);
+
+      // banana leaves: blade strips + pale midribs
+      DATA.blades.forEach((blade) => {
+        const col = tone(0x566b32), col2 = col.clone().multiplyScalar(0.82);
+        const n = blade.length - 1;
+        const edgeAt = (i, o) => {                   // pointed ends
+          const p = pt(blade[i], o);
+          return (i === 0 || i === n) ? p.lerp(pt(blade[i], 0).add(pt(blade[i], 3)).multiplyScalar(0.5), 0.75) : p;
+        };
+        for (let i = 0; i < n; i++) {
+          [[0, col], [3, col2]].forEach(([o, c]) => {
+            const E = edgeAt(i, o), E2 = edgeAt(i + 1, o);
+            const M = edgeAt(i, 0).add(edgeAt(i, 3)).multiplyScalar(0.5);
+            const M2 = edgeAt(i + 1, 0).add(edgeAt(i + 1, 3)).multiplyScalar(0.5);
+            const gap = rnd() < 0.35 ? 0.2 : 1;      // narrow tear near the far end of a segment
+            const A = E.clone().lerp(E2, 0.8), Mm = M.clone().lerp(M2, 0.8);
+            quad(M, E, A, Mm, c);
+            quad(Mm, Mm.clone().lerp(A, gap), E2, M2, c);
+          });
+        }
+      });
+      DATA.ribs.forEach((rib) => {
+        const col = tone(0xa5aa72);
+        for (let i = 0; i < rib.length - 1; i++) stalk(pt(rib[i], 0), pt(rib[i + 1], 0), 0.018 - i * 0.0026, col);
+      });
+
+      // thin grey-green palm (right)
+      const fans = (list, base, hex, jag) => list.forEach((f) => {
+        const c = pt(f, 0), u = pt(f, 3), v = pt(f, 6), n = 30;
+        const col = tone(hex), dark = col.clone().multiplyScalar(0.75);
+        const rim = (k) => {
+          const a = (k / n) * Math.PI * 2, r = k % 2 ? 1 : jag;
+          return c.clone().addScaledVector(u, Math.cos(a) * r).addScaledVector(v, Math.sin(a) * r);
+        };
+        const hub = c.clone().lerp(base, 0.12);
+        for (let k = 0; k < n; k++) tri(hub, rim(k), rim(k + 1), k % 2 ? col : dark);
+        stalk(base, hub, 0.012, tone(0x5d7044));
+      });
+      fans(DATA.palm, V3(1.2, 0.02, 7.5), 0x5f8062, 0.35);
+
+      // grass clumps and spiky silver bushes
+      const clump = (x, z, n, len, spread, hex) => {
+        for (let i = 0; i < n; i++) {
+          const a = rnd() * 6.283, s = spread * (0.3 + rnd());
+          const base = V3(x, 0, z);
+          const tip = V3(x + Math.cos(a) * s, len * (0.4 + rnd() * 0.6), z + Math.sin(a) * s * 0.7);
+          const w = V3(-Math.sin(a) * 0.012, 0, Math.cos(a) * 0.012);
+          const mid = base.clone().lerp(tip, 0.55); mid.y += len * 0.18;
+          const col = tone(hex);
+          quad(base.clone().sub(w), base.clone().add(w), mid.clone().add(w), mid.clone().sub(w), col);
+          tri(mid.clone().sub(w), mid.clone().add(w), tip, col);
+        }
+      };
+      // silver-cream spiky bushes, dark grass, ground cover, yellow shrub, white flowers
+      [[1.72, 7.62], [2.07, 7.41]].forEach(([x, z]) => {
+        clump(x, z, 110, 0.36, 0.24, 0xf1f0c4);
+        clump(x, z, 50, 0.22, 0.22, 0xb4ca8d);
+      });
+      [[2.1, 8.04], [2.36, 7.39], [3.81, 7.35], [1.1, 7.31], [1.26, 8.07]]
+        .forEach(([x, z]) => clump(x, z, 80, 0.3, 0.22, 0x2c441c));
+      [[1.87, 7.52], [2.82, 7.52], [3.55, 7.89]].forEach(([x, z]) => clump(x, z, 70, 0.13, 0.26, 0x84913f));
+      for (let i = 0; i < 420; i++) {                // small leaves of the yellow shrub
+        const p = V3(1.02 + (rnd() - 0.5) * 0.34, 0.2 + rnd() * 0.52, 7.8 + (rnd() - 0.5) * 0.3);
+        tri(p, p.clone().add(V3(0.035, 0.012, 0)), p.clone().add(V3(0.01, 0.038, 0.012)), tone(i % 4 ? 0x77861a : 0x6b3d14));
+      }
+      for (let i = 0; i < 90; i++) {
+        const p = V3(1.95 + rnd() * 1.75, 0.02 + rnd() * 0.09, 7.5 + rnd() * 0.5);
+        tri(p, p.clone().add(V3(0.022, 0, 0)), p.clone().add(V3(0.011, 0.022, 0)), tone(0xf6f3e8));
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+      geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3));
+      geo.computeVertexNormals();
+      add(keep(new THREE.Mesh(geo, std('planter foliage', 0xffffff, {
+        vertexColors: true, side: THREE.DoubleSide, roughness: 0.65, emissive: new THREE.Color(0x030602)
+      }))), 'foliage', gr);
+
+      const rock = std('planter rock', 0xb8b4aa, { flatShading: true });
+      [[3.26, 7.48, 0.09], [3.52, 8.18, 0.09], [1.38, 7.5, 0.09]].forEach(([x, y, r]) => {
+        const m = keep(new THREE.Mesh(new THREE.DodecahedronGeometry(r), rock));
+        m.position.set(x, r * 0.7, y); m.scale.y = 0.85; add(m, 'rock', gr);
+      });
+    }
 
     // tray ceiling: higher outer slab + thin dropped panel in the middle, LED strip hides in the gap
     slab(0, 6.11, REC, TOP, 0, 6.21, mats['ceiling wall'], 'ceiling');
@@ -425,12 +541,64 @@
     // ================= BUBBLE FLOOR LAMP =================
     {
       const gr = new THREE.Group(); gr.name = 'bubble-lamp'; root.add(gr);
-      [0.15, 0.41, 0.67, 0.93, 1.19].forEach((y, i) => {
-        const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 28, 20), mats['SDT-2800 K']);
-        s.position.set(3.58, y + 0.02, 5.75); add(s, 'bubble_' + i, gr);
+      const LX = 3.58, LZ = 5.75;           // lamp position
+      const RX = 0.12, RY = 0.134;          // globe half-width / half-height
+
+      // warm lamp globes: side shading + darker edges give the round 3D look (no reflections)
+      const opal = new THREE.ShaderMaterial({
+        name: 'bubble opal',
+        vertexShader: `
+          varying vec3 vN; varying vec3 vV; varying float vY;
+          void main() {
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vN = normalMatrix * normal; vV = -mv.xyz; vY = position.y / ${RY.toFixed(3)};
+            gl_Position = projectionMatrix * mv;
+          }`,
+        fragmentShader: `
+          varying vec3 vN; varying vec3 vV; varying float vY;
+          void main() {
+            vec3 n = normalize(vN);
+            float side = dot(n, normalize(vec3(-0.45, 0.35, 0.82))) * 0.5 + 0.5;   // light from upper left
+            float face = max(dot(n, normalize(vV)), 0.0);
+            vec3 col = mix(vec3(0.70, 0.62, 0.51), vec3(0.92, 0.85, 0.73), smoothstep(0.2, 0.75, side));
+            col = mix(col, vec3(0.99, 0.95, 0.86), smoothstep(0.7, 1.0, side));
+            col *= mix(0.74, 1.0, smoothstep(0.0, 0.7, face));                      // round edge
+            col *= 1.0 - 0.22 * smoothstep(0.6, 1.0, abs(vY));                      // gap between globes
+            gl_FragColor = vec4(col, 1.0);
+          }`
       });
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.4, 8), mats['Steel_ Copper_ Metal_ Aluminium']);
-      stem.position.set(3.58, 0.7, 5.75); add(stem, 'stem', gr);
+      // solid rough silver: fixed matte shading with fine grain, so the top never turns white
+      const silver = new THREE.ShaderMaterial({
+        name: 'lamp silver matte',
+        vertexShader: `
+          varying vec3 vW; varying vec3 vP;
+          void main() {
+            vW = mat3(modelMatrix) * normal; vP = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }`,
+        fragmentShader: `
+          varying vec3 vW; varying vec3 vP;
+          void main() {
+            vec3 n = normalize(vW);
+            float d = dot(n, normalize(vec3(-0.6, 0.45, -0.65))) * 0.5 + 0.5;
+            float grain = fract(sin(dot(floor(vP * 250.0), vec3(12.99, 78.23, 37.72))) * 43758.55) - 0.5;
+            vec3 col = mix(vec3(0.36, 0.37, 0.39), vec3(0.66, 0.67, 0.69), d) + grain * 0.06;
+            gl_FragColor = vec4(col, 1.0);
+          }`
+      });
+
+      const part = (geo, material, y, name) => {
+        const m = new THREE.Mesh(geo, material);
+        m.position.set(LX, y, LZ);
+        m.userData.noOutline = true;        // keeps the black edge lines off the lamp
+        add(m, name, gr);
+      };
+      const globe = new THREE.SphereGeometry(RX, 40, 28);
+      globe.scale(1, RY / RX, 1);
+      for (let i = 0; i < 5; i++) part(globe.clone(), opal, 0.165 + i * 0.26, 'bubble_' + i);
+
+      part(new THREE.CylinderGeometry(0.19, 0.19, 0.035, 48), silver, 0.0175, 'base');
+      part(new THREE.CylinderGeometry(0.01, 0.01, 0.12, 12), silver, 1.385, 'stem');
     }
 
     // ================= COURTYARD PLANTING (disabled — remove the /* and */ lines to turn it back on) =================
@@ -1904,6 +2072,37 @@ createCoffeeTable({
 
         0.25
       );
+
+      // ================= SOFA PILLOWS =================
+      const pillowDark = mats.sofa.clone();
+      pillowDark.name = 'pillow dark';
+      pillowDark.color.set('#5f564e');          // dark greyish middle pillow
+
+      function addPillow(name, material, w, h, x, z, lean, turn, roll) {
+        const geo = new THREE.BoxGeometry(w, h, 0.19, 24, 24, 2);
+        const p = geo.attributes.position;
+        for (let i = 0; i < p.count; i++) {
+          const u = p.getX(i) / (w / 2), v = p.getY(i) / (h / 2);
+          const puff = Math.pow(Math.max(0, (1 - u * u) * (1 - v * v)), 0.4);
+          p.setXYZ(i,
+            p.getX(i) * (1 - 0.07 * (1 - v * v)),        // sides pulled in a little
+            p.getY(i) * (1 - 0.07 * (1 - u * u)),
+            p.getZ(i) * Math.max(0.06, puff));          // thick centre, thin edges
+        }
+        geo.computeVertexNormals();
+        const m = new THREE.Mesh(geo, material);
+        m.name = name;
+        m.userData.noOutline = true;
+        m.rotation.order = 'YXZ';
+        m.rotation.set(-lean, -Math.PI / 2 + turn, roll);
+        m.position.set(x, 0.29 + h * 0.47, z);         // 0.29 = seat top
+        sofa.add(m);
+      }
+      // placed from the reference render
+      //        name            colour         width height   x     z    lean  turn   roll
+      addPillow('pillow-green', mats.armchair, 0.41, 0.37,  5.06, 4.15, 0.28, -0.4, -0.08);
+      addPillow('pillow-dark',  pillowDark,    0.46, 0.41,  5.3, 4.0, 0.24, -0.55,  0.02);
+      addPillow('pillow-sofa',  mats.sofa,     0.40, 0.33,  5.3, 3.60, 0.32, -0.40,  0.10);
 
       // ================= LOUNGE CHAIR =================
       createLoungeChair({

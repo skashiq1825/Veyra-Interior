@@ -51,6 +51,7 @@ const furnitureMaterial = new THREE.LineBasicMaterial({
 
       // Prevent duplicate outline generation.
       if (obj.userData.veyraOutline) return;
+      if (obj.userData.noOutline) return;
 
       // Ignore excluded materials.
       const materials = Array.isArray(obj.material)
