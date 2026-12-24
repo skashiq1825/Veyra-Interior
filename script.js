@@ -321,8 +321,16 @@ function firstAnimation() {
 }
 
 
-async function startLoader() {
+// paused gsap.from: nav turant chhup jaata hai, animation baad mein chalegi
+const navReveal = gsap.from("nav:not(.menupagenav)", {
+  y: -70,
+  opacity: 0,
+  duration: 0.8,
+  ease: "power2.out",
+  paused: true
+});
 
+async function startLoader() {
 
   await firstAnimation();
   await renderHolderImage();
@@ -330,8 +338,13 @@ async function startLoader() {
   // image ruki hui hai, ab 3D banao
   await window.VEYRA?.boot3D?.();
   gsap.set(".hero-sec", { opacity: 0 });
+
   const loadingtimeline = gsap.timeline({
-    onComplete: () => window.VEYRA?.show3D?.()
+    onComplete: () => {
+      window.VEYRA?.show3D?.();
+      // 3D reveal ke baad nav aaye
+      gsap.delayedCall(1, () => navReveal.play());
+    }
   });
 
   loadingtimeline.to(".loadingpage", {
@@ -1700,4 +1713,68 @@ new IntersectionObserver(
   window.addEventListener("pointerup", () => { startX = null; });
   hero.addEventListener("pointerleave", () => show(false));
   window.addEventListener("scroll", () => show(false), { passive: true });
+})();
+
+
+/* ===== NAV LETTER ROLL ===== */
+document.querySelectorAll(".nav-links a").forEach((a) => {
+  const t = [...a.textContent.trim()];
+  a.setAttribute("aria-label", t.join(""));
+  a.innerHTML =
+    '<span class="roll" aria-hidden="true">' +
+    t.map((c, i) =>
+      `<span class="ch" data-c="${c}" style="--i:${i};--r:${t.length - 1 - i}">${c}</span>`
+    ).join("") +
+    "</span>";
+});
+/* ===== BUTTON LETTER ROLL ===== */
+(() => {
+  const BUTTONS = [
+    "button",                 // Wide/Sofa/Close view, Send enquiry, Send another, Try again
+    ".viewbutton",            // Explore All Projects
+    ".vf-cta",                // Get in Touch
+    ".vf-totop",              // Back to top
+    ".vf-links a",            // footer links
+    ".en-chips label",        // Residential, Commercial...
+    ".projectinteraction",    // menu cards
+    ".aboutinteraction",
+    ".contactinteraction"
+  ].join(",");
+
+  document.querySelectorAll(BUTTONS).forEach((host) => {
+    const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      // icons aur arrows ko chhod do
+      if (n.textContent.trim() && !n.parentElement.closest('[aria-hidden="true"], svg')) {
+        nodes.push(n);
+      }
+    }
+
+    nodes.forEach((node) => {
+      const text = node.textContent.replace(/\s+/g, " ").trim();
+      const chars = [...text];
+
+      // custom tags isliye, taaki purana "span" wala CSS in pe na lage
+      const roll = document.createElement("roll-t");
+      roll.setAttribute("aria-hidden", "true");
+
+      chars.forEach((c, i) => {
+        const ch = document.createElement("roll-c");
+        ch.textContent = c;
+        ch.dataset.c = c;
+        ch.style.setProperty("--i", i);
+        ch.style.setProperty("--o", chars.length - 1 - i);
+        roll.appendChild(ch);
+      });
+
+      const sr = document.createElement("roll-s"); // screen reader ke liye
+      sr.className = "sr-only";
+      sr.textContent = text;
+
+      node.replaceWith(sr, roll);
+      host.classList.add("has-roll");
+    });
+  });
 })();

@@ -6411,3 +6411,80 @@ html:not(.is-ready) [data-reveal] {
         display: none;
     }
 }
+
+/* purani underline band */
+.nav-links a { background: none; }
+
+.nav-links .roll {
+  display: flex;
+  overflow: hidden;
+  height: 1.3em;
+  line-height: 1.3em;
+}
+
+.nav-links .ch {
+  position: relative;
+  display: block;
+  white-space: pre;
+  transition: transform .35s cubic-bezier(.6, 0, .2, 1);
+  transition-delay: calc(var(--r) * 35ms);   /* mouse hatane pe: ulta order */
+}
+
+.nav-links .ch::after {
+  content: attr(data-c);                     /* neeche wali copy */
+  position: absolute;
+  left: 0;
+  top: 100%;
+}
+
+.nav-links a:hover .ch,
+.nav-links a:focus-visible .ch {
+  transform: translateY(-100%);
+  transition-delay: calc(var(--i) * 35ms);   /* hover pe: pehle letter se */
+}
+
+/* ===== BUTTON LETTER ROLL ===== */
+roll-t {
+    display: inline-flex;
+    overflow: hidden;
+    height: 1.3em;
+    line-height: 1.3em;
+    vertical-align: bottom;
+    padding: 0 .1em;      /* italic letters side se na katein */
+    margin: 0 -.1em;
+}
+
+roll-c {
+    display: block;
+    position: relative;
+    white-space: pre;
+    transition: transform .35s cubic-bezier(.6, 0, .2, 1);
+    transition-delay: calc(var(--o) * 35ms);
+}
+
+roll-c::after {
+    content: attr(data-c);
+    position: absolute;
+    left: 0;
+    top: 100%;
+}
+
+@media (hover: hover) {
+    .has-roll:hover roll-c {
+        transform: translateY(-100%);
+        transition-delay: calc(var(--i) * 35ms);
+    }
+}
+
+.has-roll:focus-visible roll-c {
+    transform: translateY(-100%);
+    transition-delay: calc(var(--i) * 35ms);
+}
+/* Explore All Projects: enquiry button jaisa hover */
+.viewbutton {
+    transition: background .25s;
+}
+
+.viewbutton:hover {
+    background: #5A583F;
+}
